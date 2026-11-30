@@ -70,8 +70,9 @@ Everything below comes from friends **recalling the paper from memory afterwards
 1. **Two SAQ shapes dominate, and neither is an essay.** Shape A is a **comparison of two phases**; Shape B/C is a **line-by-line decomposition of one command**. Build **templates** (§10.5) rather than memorising prose.
 2. **Shape B is straight out of the Week 2 practical.** The lecturer put `grep`/`tr`/`sed`, pipes and redirection in the `csad_labs` container for a reason — §13 is a drill on exactly that.
 3. **"Name 2 tools per phase"** is the single most repeated sub-question. Learn **two named tools per phase, each with one line of what it gives you.**
-4. **MCQ is recall of names.** DNS record types, tool→purpose, port numbers, port states, war dialing, lifecycle stages. That is what §9 and the MCQ drill cover.
-5. **Do not gamble on one paper.** If the pool is large, the only winning strategy is **full surface coverage + templates**, which is what this document is.
+4. **MCQ is concept-and-tool knowledge, not an identifier quiz.** What students reported — DNS record types, which tool for footprinting, war dialing, lifecycle, nmap flags — are all **what something is for**, not *which section number* it lives in. Recognise the vocabulary (§12) so you spend your thinking time on the reasoning, and expect questions that ask you to **choose, diagnose or explain**.
+5. **The practice papers test decisions, not definitions.** Every MCQ asks you to pick a course of action or account for a consequence, and each distractor is wrong for a defensible reason. If you can justify your answer in one sentence, you have it.
+6. **Do not gamble on one paper.** If the pool is large, the only winning strategy is **full surface coverage + templates**, which is what this document is.
 
 👉 **Jump straight to §10.5 (observed SAQ shapes with skeletons)** and **§13 (command anatomy drill)** if you only have an hour left.
 
@@ -2796,673 +2797,146 @@ nmap -Pn -sV -sC -p 22,80,445,3306 --script "default and not intrusive" 10.2.3.4
 
 ---
 
-## 12. MCQ DRILL — 44 questions (answer letters randomised)
-
-> Same length as two papers. Time yourself: **22 questions in 18 minutes**, twice.
-> Answers are collapsed under each question — answer on paper first, then expand.
-
-**Q1.** *(Week 4)* Traceroute works by manipulating which field?
-
-- **A.** The sequence number, so replies can be matched
-- **B.** The TCP window size, so the target reports its buffer
-- **C.** The IP ID, so each hop is counted
-- **D.** The TTL, so each router that decrements it to zero returns ICMP time exceeded
-
-<details><summary>Show answer</summary>
-
-**D — The TTL, so each router that decrements it to zero returns ICMP time exceeded**
-
-Each router lowers the TTL by one and the router that brings it to zero drops the packet and returns ICMP type 11 (time exceeded). Raising the TTL by one per round reveals each hop. The IP ID trick belongs to the idle scan.
-
-</details>
-
-**Q2.** *(Week 6)* What does the masscan README warn about its own speed?
-
-- **A.** It only supports TCP
-- **B.** It cannot scan more than 1,000 ports
-- **C.** It requires a licence for commercial use
-- **D.** Networks often crash under the load it can generate
-
-<details><summary>Show answer</summary>
-
-**D — Networks often crash under the load it can generate**
-
-masscan claims the whole internet in under 5 minutes at 10 million packets per second, with a default of only 100 packets per second, and warns that networks often crash under its load. Raise the rate only with written approval and an agreed test window.
-
-</details>
-
-**Q3.** *(Week 5)* Which SNMPv3 level both authenticates and encrypts?
-
-- **A.** noAuthNoPriv
-- **B.** v2c
-- **C.** authNoPriv
-- **D.** authPriv
-
-<details><summary>Show answer</summary>
-
-**D — authPriv**
-
-authPriv is authenticated and encrypted and is the level to use on most devices. authNoPriv gives integrity without secrecy, and noAuthNoPriv is a username only.
-
-</details>
-
-**Q4.** *(Week 5)* During SMTP user enumeration, a server replies 550 to RCPT TO for a name. What does that mean?
-
-- **A.** The server is refusing all enumeration attempts
-- **B.** The mailbox does not exist
-- **C.** The server cannot verify, so the user is unknown
-- **D.** The mailbox exists
-
-<details><summary>Show answer</summary>
-
-**B — The mailbox does not exist**
-
-Postfix and most servers reject unknown recipients with 550 and accept known ones with 250. 252 means 'cannot verify', which is the usual answer to VRFY when it is disabled. Catch-all domains accept everything and give false positives.
-
-</details>
-
-**Q5.** *(Week 4)* Which DNS record names the servers that handle a domain's email?
-
-- **A.** CNAME
-- **B.** MX
-- **C.** SOA
-- **D.** NS
-
-<details><summary>Show answer</summary>
-
-**B — MX**
-
-MX is the mail exchange record. NS names the authoritative name servers, SOA names the primary server plus the zone's serial and timers, and CNAME is an alias.
-
-</details>
-
-**Q6.** *(Week 2)* A ransomware attack encrypts the file server and the company restores everything from last night's offline backup. Which NIST CSF 2.0 function is that?
-
-- **A.** Respond
-- **B.** Identify
-- **C.** Protect
-- **D.** Recover
-
-<details><summary>Show answer</summary>
-
-**D — Recover**
-
-Recover covers getting back to normal after an incident, and tested backups are the example. Respond covers the incident response plan; Govern sits in the centre, informing the other five.
-
-</details>
-
-**Q7.** *(Week 6)* How many TCP ports does a bare Nmap scan check by default, and what does that catch?
-
-- **A.** All 65,535 - every port
-- **B.** Only the well-known ports 0-1023
-- **C.** The top 1,000 - roughly 93% of TCP ports and 49% of UDP ports
-- **D.** The top 100 - roughly 78% of TCP ports
-
-<details><summary>Show answer</summary>
-
-**C — The top 1,000 - roughly 93% of TCP ports and 49% of UDP ports**
-
-Nmap's default is the top 1,000 ports by frequency of being found open, catching roughly 93% of TCP and 49% of UDP. Top 100 reaches 78% of TCP. The UDP gap is the cost of sampling ports.
-
-</details>
-
-**Q8.** *(Week 4)* Looking up a company's domain registration is which kind of gathering?
-
-- **A.** Active - a DNS query reaches the target's name server
-- **B.** Social engineering - it uses a third party
-- **C.** Passive - the lookup goes to the registry, never to the target
-- **D.** Semi-passive - it needs written authorisation
-
-<details><summary>Show answer</summary>
-
-**C — Passive - the lookup goes to the registry, never to the target**
-
-A registry lookup never touches the target's systems, so the target cannot see it. A single ordinary DNS lookup through a resolver is also passive; PTES calls that semi-passive only when it looks like normal internet use.
-
-</details>
-
-**Q9.** *(Week 6)* Which of these is NOT one of Nmap's six port states?
-
-- **A.** silent
-- **B.** unfiltered
-- **C.** closed|filtered
-- **D.** open|filtered
-
-<details><summary>Show answer</summary>
-
-**A — silent**
-
-The six states are open, closed, filtered, unfiltered, open|filtered and closed|filtered. 'Silent' is not a state; silence is the evidence that leads to open|filtered or filtered, which is why an uncertain state is a result to follow up, not a failure.
-
-</details>
-
-**Q10.** *(Week 1)* Which single row tells a vulnerability assessment, a penetration test and a security audit apart fastest?
-
-- **A.** Whether the test is overt
-- **B.** Whether exploitation takes place
-- **C.** Whether the tester is certified
-- **D.** Whether a report is produced
-
-<details><summary>Show answer</summary>
-
-**B — Whether exploitation takes place**
-
-VA = no exploitation (breadth). PT = real exploitation (depth). Audit = no exploitation and no technical testing at all; it reviews evidence for conformance.
-
-</details>
-
-**Q11.** *(Week 4)* What does an AXFR zone transfer give an attacker?
-
-- **A.** Only the changes since the secondary's last copy
-- **B.** The registrar's contact details for the domain
-- **C.** Every record in the zone, including internal names, if the primary answers anyone
-- **D.** A list of subdomains found in public certificates
-
-<details><summary>Show answer</summary>
-
-**C — Every record in the zone, including internal names, if the primary answers anyone**
-
-AXFR is the full copy from primary to secondary. If the server answers anyone, the attacker receives every record, internal names included, which maps the network without a single exploit. IXFR is the incremental version.
-
-</details>
-
-**Q12.** *(Week 2)* Which Kill Chain step can a defender do nothing about directly, because it happens on the attacker's side?
-
-- **A.** Delivery
-- **B.** Weaponisation
-- **C.** Command and Control
-- **D.** Actions on Objectives
-
-<details><summary>Show answer</summary>
-
-**B — Weaponisation**
-
-Weaponisation couples an exploit with a backdoor on the attacker's own systems, so there is nothing for the defender to block there. Delivery is stopped by email and web filtering; C2 by blocking and monitoring outbound traffic.
-
-</details>
-
-**Q13.** *(Week 1)* Which Computer Misuse Act section covers denial of service?
-
-- **A.** s3 - unauthorised access to computer material
-- **B.** s7 - unauthorised obstruction of use of a computer
-- **C.** s6 - unauthorised interception of a computer service
-- **D.** s8 - unauthorised disclosure of an access code
-
-<details><summary>Show answer</summary>
-
-**B — s7 - unauthorised obstruction of use of a computer**
-
-s7 covers obstruction of use, which is where DoS falls. s3 is basic hacking, s6 is interception such as sniffing, s8 is sharing a password.
-
-</details>
-
-**Q14.** *(Week 5)* Which share does a null session connect to, and with what credentials?
-
-- **A.** C$, with a guest account
-- **B.** IPC$, with an empty username and password
-- **C.** ADMIN$, with the local administrator account
-- **D.** SYSVOL, with a machine account
-
-<details><summary>Show answer</summary>
-
-**B — IPC$, with an empty username and password**
-
-A null session connects to IPC$ (the named-pipe share that cannot be deleted) with empty credentials, then queries the SAMR and LSA services for users, groups, shares, the password policy and the domain name.
-
-</details>
-
-**Q15.** *(Week 2)* How many tactics does the MITRE ATT&CK Enterprise matrix have in version 19, and what changed?
-
-- **A.** 15 - Defense Evasion was split into Stealth and Defense Impairment
-- **B.** 14 - Defense Evasion was merged into Privilege Escalation
-- **C.** 12 - Execution was removed as a tactic
-- **D.** 15 - Collection and Exfiltration were merged
-
-<details><summary>Show answer</summary>
-
-**A — 15 - Defense Evasion was split into Stealth and Defense Impairment**
-
-Version 19 (April 2026) split Defense Evasion into Stealth and Defense Impairment, giving 15 tactics. Material listing 14 tactics is pre-v19.
-
-</details>
-
-**Q16.** *(Week 1)* Penetration testing as a business in Singapore has required a CSA licence since:
-
-- **A.** 31 December 2026
-- **B.** 1 January 2018
-- **C.** 9 February 2026
-- **D.** 11 April 2022
-
-<details><summary>Show answer</summary>
-
-**D — 11 April 2022**
-
-The Cybersecurity Act 2018 came into force for licensing on 11 April 2022. Unlicensed provision risks $50,000 and/or 2 years, and the provider cannot sue to recover fees. 31 December 2026 is the deadline for the Cyber Trust mark or ISO 27001.
-
-</details>
-
-**Q17.** *(Week 6)* A client asks you to scan 4,000 hosts over one weekend. Their shop is at one name that returns six addresses. What should you do first?
-
-- **A.** Scan the name and accept whatever answers
-- **B.** Scan one host and assume the rest are identical
-- **C.** Resolve the name and scan the six addresses that are in scope
-- **D.** Scan only the largest address range owned by their ISP
-
-<details><summary>Show answer</summary>
-
-**C — Resolve the name and scan the six addresses that are in scope**
-
-Probes sent to a name can land on different machines and the results blend, and Nmap scans only the first address unless told otherwise. Resolve once, list every address, and scan only what is in scope - a provider's range is not the client's to authorise.
-
-</details>
-
-**Q18.** *(Week 5)* Which SNMP community string is the vendor default for READ-ONLY access?
-
-- **A.** private
-- **B.** readonly
-- **C.** admin
-- **D.** public
-
-<details><summary>Show answer</summary>
-
-**D — public**
-
-Vendor defaults are public for read-only and private for read-write. On v1 and v2c the string travels in plain text and can be sniffed; CISA advisory AA25-239A notes many compromised devices used public and private.
-
-</details>
-
-**Q19.** *(Week 2)* How quickly does the Essential Eight expect critical vulnerabilities in internet-facing services to be patched?
-
-- **A.** Within 48 hours
-- **B.** Within 24 hours
-- **C.** Within 7 days
-- **D.** Within 30 days
-
-<details><summary>Show answer</summary>
-
-**A — Within 48 hours**
-
-The ASD Essential Eight sets 48 hours for critical vulnerabilities in internet-facing services, and requires phishing-resistant MFA at maturity level 2. The 24-hour figure belongs to reporting a critical pentest finding.
-
-</details>
-
-**Q20.** *(Week 6)* Which range holds the system (well-known) ports?
-
-- **A.** 1-999
-- **B.** 0-1023
-- **C.** 49152-65535
-- **D.** 1024-49151
-
-<details><summary>Show answer</summary>
-
-**B — 0-1023**
-
-0-1023 are system ports assigned through IETF Review or IESG Approval; 1024-49151 are user ports; 49152-65535 are dynamic and any program may pick one. It is a convention, not a guarantee.
-
-</details>
-
-**Q21.** *(Week 4)* A host blocks ICMP, but ARP discovery still finds it. Why?
-
-- **A.** ARP probes are sent as broadcast ICMP
-- **B.** ARP replies are generated by the router on the host's behalf
-- **C.** A host cannot ignore ARP and still communicate on the LAN
-- **D.** ARP uses TCP port 445, which is always open
-
-<details><summary>Show answer</summary>
-
-**C — A host cannot ignore ARP and still communicate on the LAN**
-
-ARP maps IP to MAC and has no authentication, so a host must answer to talk on the segment. ARP broadcasts stay inside one segment, so it does not work against servers across a router.
-
-</details>
-
-**Q22.** *(Week 1)* Risk is best defined as which combination?
-
-- **A.** Control x Compliance
-- **B.** Impact / Likelihood
-- **C.** Threat x Vulnerability
-- **D.** Likelihood x Impact
-
-<details><summary>Show answer</summary>
-
-**D — Likelihood x Impact**
-
-NIST: risk is a function of the impact if something bad happens and the likelihood that it will. Priority goes to the highest product, usually scored with CVSS. An easy flaw on a low-value server can be a smaller risk than a hard flaw in the payroll database.
-
-</details>
-
-**Q23.** *(Week 6)* A UDP scan of a port returns ICMP type 3, code 3. What state is reported?
-
-- **A.** Closed
-- **B.** Filtered
-- **C.** Open or filtered
-- **D.** Open
-
-<details><summary>Show answer</summary>
-
-**A — Closed**
-
-ICMP port unreachable (type 3, code 3) is the only proof a UDP port is closed, and the only state the host itself announces. Other ICMP unreachable codes mean filtered; silence means open|filtered.
-
-</details>
-
-**Q24.** *(Week 1)* What does a Vulnerability Disclosure Programme actually give a researcher?
-
-- **A.** No permission to test - only a route to report a weakness already come across
-- **B.** A cash reward scaled by the severity of the finding
-- **C.** Immunity from civil liability if no data is downloaded
-- **D.** Written permission to test any system listed in scope
-
-<details><summary>Show answer</summary>
-
-**A — No permission to test - only a route to report a weakness already come across**
-
-A VDP is report-only. GovTech's VDP states it gives no exemption or immunity from civil or criminal liability. Permission plus payment is a bug bounty, and only for listed systems and allowed techniques.
-
-</details>
-
-**Q25.** *(Week 2)* T1621, Multi-Factor Authentication Request Generation, sits in which tactic?
-
-- **A.** Initial Access
-- **B.** Impact
-- **C.** Credential Access
-- **D.** Persistence
-
-<details><summary>Show answer</summary>
-
-**C — Credential Access**
-
-T1621 sits in Credential Access (TA0006) because the attacker already has the password and keeps triggering MFA prompts until the user approves. Mitigations are M1036 Account Use Policies and M1032 MFA.
-
-</details>
-
-**Q26.** *(Week 6)* What can an ACK scan report?
-
-- **A.** Open, closed or filtered
-- **B.** Open or open|filtered
-- **C.** Unfiltered or filtered - it never reports a port as open
-- **D.** Only open ports
-
-<details><summary>Show answer</summary>
-
-**C — Unfiltered or filtered - it never reports a port as open**
-
-An ACK for a connection that does not exist is unexpected: a stateful firewall drops it and a stateless filter passes it, so a RST means unfiltered and silence means filtered. It cannot tell open from closed, so run another scan afterwards.
-
-</details>
-
-**Q27.** *(Week 4)* What is the main limitation of certificate transparency as a discovery technique?
-
-- **A.** It cannot be searched without an API key
-- **B.** It only works for .com domains
-- **C.** It requires sending packets to the target
-- **D.** It only reveals names that were put on certificates
-
-<details><summary>Show answer</summary>
-
-**D — It only reveals names that were put on certificates**
-
-CT logs list subdomain names from publicly trusted certificates without contacting the target, but internal hosts and names covered by a wildcard do not appear. crt.sh held 172 certificates for zonetransfer.me yet named only 2 hosts, while the zone had more than 40.
-
-</details>
-
-**Q28.** *(Week 6)* In an idle scan, the zombie's IP ID rises by two between the two probes. What does that mean?
-
-- **A.** The port is open
-- **B.** The zombie is not idle
-- **C.** The port is closed or filtered
-- **D.** The scan failed
-
-<details><summary>Show answer</summary>
-
-**A — The port is open**
-
-Plus one means the zombie sent nothing but its answer to the second probe, so the port was closed or filtered. Plus two means the zombie also sent a RST to the target's SYN-ACK, so the port is open. A larger jump means the zombie is not idle.
-
-</details>
-
-**Q29.** *(Week 1)* Which of these is NOT a pentester's responsibility?
-
-- **A.** Patching the vulnerabilities they find
-- **B.** Proving a flaw with a minimum-data proof of concept
-- **C.** Removing every account and tool they created
-- **D.** Reporting a critical finding within 24 hours
-
-<details><summary>Show answer</summary>
-
-**A — Patching the vulnerabilities they find**
-
-The tester recommends and verifies; the client owns the fix. Production changes go through the client's change management, and risk acceptance is the client's decision.
-
-</details>
-
-**Q30.** *(Week 2)* CrowdStrike found that 82% of its detections involved no malware. What is the defensive lesson?
-
-- **A.** Antivirus signatures alone are not enough - use allowlisting, EDR and segmentation
-- **B.** Endpoint detection is unnecessary
-- **C.** Malware is no longer a threat
-- **D.** Only network detection matters
-
-<details><summary>Show answer</summary>
-
-**A — Antivirus signatures alone are not enough - use allowlisting, EDR and segmentation**
-
-82% of detections involved no malware, so signature-based antivirus cannot carry the load. Application allowlisting, EDR, least privilege and segmentation are needed. The CISA web-shell case adds that endpoint tools alone are not enough without network-level protection.
-
-</details>
-
-**Q31.** *(Week 6)* Which tool turns a discovered service version into known exploit code?
-
-- **A.** searchsploit, which searches Exploit-DB
-- **B.** masscan, which scans ports quickly
-- **C.** enum4linux-ng, which enumerates SMB
-- **D.** nikto, which scans web servers
-
-<details><summary>Show answer</summary>
-
-**A — searchsploit, which searches Exploit-DB**
-
-searchsploit maps versions and scan output to Exploit-DB entries. nikto is a web server scanner, enum4linux-ng enumerates SMB, and masscan is a fast port scanner. The chain is: fingerprint, then CVE/NVD for severity, then Exploit-DB for code.
-
-</details>
-
-**Q32.** *(Week 2)* Sniffing unencrypted network traffic is which class of attack?
-
-- **A.** Insider - it needs legitimate access
-- **B.** Close-in - it needs physical proximity
-- **C.** Active - it modifies the packet stream
-- **D.** Passive - it threatens confidentiality and is hard to spot
-
-<details><summary>Show answer</summary>
-
-**D — Passive - it threatens confidentiality and is hard to spot**
-
-Nothing is changed and nothing unusual appears in the logs, so a passive attack is hard to detect and threatens confidentiality. Encryption is the defence.
-
-</details>
-
-**Q33.** *(Week 4)* Which control answers the weakness that TSIG alone cannot fix, because it adds no confidentiality?
-
-- **A.** Removing the SOA record
-- **B.** Split-horizon DNS
-- **C.** Zone transfer over TLS (XoT)
-- **D.** Hidden primary
-
-<details><summary>Show answer</summary>
-
-**C — Zone transfer over TLS (XoT)**
-
-TSIG authenticates the transfer request but does not encrypt it, so XoT (RFC 9103) adds encryption. Hidden primary removes the obvious target, and split-horizon DNS keeps internal names off public servers.
-
-</details>
-
-**Q34.** *(Week 2)* A compromised software update reaches every one of a vendor's customers. Which attack class is this?
-
-- **A.** Insider - because the vendor was trusted
-- **B.** Distribution - a supply-chain attack
-- **C.** Close-in - because the update is delivered physically
-- **D.** Active - because the payload executes
-
-<details><summary>Show answer</summary>
-
-**B — Distribution - a supply-chain attack**
-
-Distribution attacks tamper with hardware or software before it reaches the victim, so one supplier compromise reaches many victims who install the malware themselves as a normal update. OWASP Top 10:2025 lists Software Supply Chain Failures as A03.
-
-</details>
-
-**Q35.** *(Week 5)* What is CIFS?
-
-- **A.** A dialect of SMB, not a separate Linux protocol
-- **B.** The successor to SMB 3.1.1
-- **C.** A Windows naming service on UDP 137
-- **D.** A separate Linux file-sharing protocol
-
-<details><summary>Show answer</summary>
-
-**A — A dialect of SMB, not a separate Linux protocol**
-
-CIFS (Common Internet File System) is a dialect of SMB. Samba provides SMB on Linux and NAS boxes, but CIFS is not a separate protocol.
-
-</details>
-
-**Q36.** *(Week 6)* Every port on a target returns 'closed' to a FIN scan, but a SYN scan of the same host shows 135 and 445 open. What is happening?
-
-- **A.** The host has no listening services
-- **B.** A firewall is blocking the SYN scan
-- **C.** The target is probably Windows, which resets every odd-flag probe
-- **D.** The FIN scan is more accurate than the SYN scan
-
-<details><summary>Show answer</summary>
-
-**C — The target is probably Windows, which resets every odd-flag probe**
-
-Windows, many Cisco devices and IBM OS/400 send a RST to every probe whatever the port's state, so all ports look closed. The scans are trustworthy only against RFC-compliant stacks, in practice most UNIX-based ones. Trust the SYN scan.
-
-</details>
-
-**Q37.** *(Week 1)* True or false: a black-box test is what black-hat hackers do.
-
-- **A.** False - but only because black hats use white-box methods
-- **B.** True - black box is the unauthorised version
-- **C.** False - hats describe the person, boxes describe the test
-- **D.** True - both attack without prior knowledge
-
-<details><summary>Show answer</summary>
-
-**C — False - hats describe the person, boxes describe the test**
-
-Hats answer 'authorised? intent?'. Boxes answer 'how much does the tester know?'. Every box test is done with permission; only the hats include people without it.
-
-</details>
-
-**Q38.** *(Week 4)* How many usable host addresses does a /24 contain?
-
-- **A.** 256
-- **B.** 254
-- **C.** 512
-- **D.** 255
-
-<details><summary>Show answer</summary>
-
-**B — 254**
-
-A /24 has 256 addresses, less the network and broadcast addresses, leaving 254 usable. The lecture uses this to describe a ping sweep's range.
-
-</details>
-
-**Q39.** *(Week 1)* A client gives the tester only IP ranges and public URLs, with no accounts, diagrams or source code. This is:
-
-- **A.** White box - most comprehensive, most client effort
-- **B.** Grey box - GovTech's minimum for government systems
-- **C.** An internal test, because no credentials were supplied
-- **D.** Black box - most realistic, least coverage
-
-<details><summary>Show answer</summary>
-
-**D — Black box - most realistic, least coverage**
-
-Black box = target only. Realism and coverage run in opposite directions: black box is the most realistic but the least comprehensive, and much of the tester's limited time goes on reconnaissance.
-
-</details>
-
-**Q40.** *(Week 4)* Which of these is an ACTIVE technique?
-
-- **A.** Reading a company's job ads on a recruitment site
-- **B.** Reading an archived page on the Wayback Machine
-- **C.** Attempting a DNS zone transfer
-- **D.** Searching certificate transparency logs on crt.sh
-
-<details><summary>Show answer</summary>
-
-**C — Attempting a DNS zone transfer**
-
-A zone transfer attempt sends queries to the target's own name servers and appears in their logs, so it is active and goes beyond ordinary internet use under CMA s2(5). The others never touch the target.
-
-</details>
-
-**Q41.** *(Week 2)* An employee opens a fake invoice but nothing happens because the software had been patched. Which Cyber Kill Chain link broke?
-
-- **A.** Weaponisation (step 2)
-- **B.** Exploitation (step 4)
-- **C.** Installation (step 5)
-- **D.** Delivery (step 3)
-
-<details><summary>Show answer</summary>
-
-**B — Exploitation (step 4)**
-
-The payload was delivered but the vulnerability was not triggered, so step 4 Exploitation failed. If the email filter had caught it, Delivery (step 3) would have broken instead.
-
-</details>
-
-**Q42.** *(Week 4)* Which record gives the NAME behind an IP address for a reverse lookup?
-
-- **A.** SRV
-- **B.** AAAA
-- **C.** TXT
-- **D.** PTR
-
-<details><summary>Show answer</summary>
-
-**D — PTR**
-
-PTR is 'a domain name pointer', used for reverse lookups. AAAA holds an IPv6 address, SRV advertises services such as SIP or LDAP, and TXT carries SPF, DMARC and verification tokens.
-
-</details>
-
-**Q43.** *(Week 6)* A SYN is sent to a closed port on a host with no firewall. What comes back?
-
-- **A.** An ICMP echo reply
-- **B.** A RST
-- **C.** Nothing at all
-- **D.** A SYN-ACK
-
-<details><summary>Show answer</summary>
-
-**B — A RST**
-
-A closed port answers any segment that lacks a reset with a RST; it uses sequence number zero when the ACK bit is off. SYN-ACK means open. Silence, or certain ICMP unreachable errors, means filtered.
-
-</details>
-
-**Q44.** *(Week 5)* A modern Windows network often answers SMB only on which port, with no NetBIOS layer?
-
-- **A.** TCP 445
-- **B.** TCP 139
-- **C.** TCP 135
-- **D.** UDP 137
-
-<details><summary>Show answer</summary>
-
-**A — TCP 445**
-
-SMB 2.0.2 and later run straight over TCP 445 (direct hosting). NetBIOS over TCP/IP used UDP 137-138 and TCP 139, and Microsoft lists removing the less secure NetBIOS protocol as a benefit.
-
-</details>
-
-
-**Answer key distribution:** {'A': 11, 'B': 11, 'C': 11, 'D': 11}
+## 12. RECALL SHEET — the vocabulary worth recognising (NOT a prediction of the paper)
+
+The lecturer's guidance is **"prioritise understanding over memorising"** and the MCQ tests **concepts and how to use the tools**. So this is no longer a mock paper: it is the short list of names, ports and record types you need to *recognise instantly* so you can spend your thinking time on the reasoning. The exam-style practice now lives in the two mock papers.
+
+**How to use it:** cover the right-hand column, read the left, say it out loud. Anything you cannot produce in two seconds goes on a card, not into a paragraph.
+
+### 12.1 DNS records — match the record to the question it answers
+
+| Record | What it holds | The question it answers |
+|---|---|---|
+| **A** | IPv4 host address | Where does this host live? |
+| **AAAA** | IPv6 host address | Same, over IPv6 |
+| **MX** | Mail exchangers | **Who handles the domain's email?** |
+| **NS** | Authoritative name servers | **Who runs the DNS?** (i.e. which provider) |
+| **SOA** | Primary server, contact, serial, timers | Is this a real zone? Has it changed? (serial) |
+| **CNAME** | Alias, often to a cloud or CDN | Is the site hosted by someone else? |
+| **PTR** | Name behind an address | Reverse lookups, mail-host validation |
+| **SRV** | Advertised service (SIP, LDAP) | Where is this service offered? |
+| **TXT** | SPF, DMARC, verification tokens | **Who may send mail? Which cloud services are in use?** |
+
+Two queries — **MX** and **TXT** — can name a target's mail provider and much of its cloud estate without touching its own servers.
+
+### 12.2 Ports — the ones that carry marks
+
+| Port | Service | Why it matters in a test |
+|---|---|---|
+| **21 / 20** | **FTP** (control / data) | Anonymous login, writable dirs, cleartext, bounce |
+| **22** | **SSH** | Brute force once a username is known |
+| **23** | **Telnet** | **Cleartext** — sniffable credentials, hidden services on odd ports |
+| **25** | **SMTP** | User enumeration via VRFY / EXPN / RCPT TO |
+| **43** | **WHOIS** | Registration record: registrar, dates, name servers |
+| **53** | **DNS** | Zone transfers, brute force, recursion abuse |
+| **80 / 443** | HTTP / HTTPS | Web attack surface, `nikto` findings |
+| **137–139** | **NetBIOS** over TCP/IP | Legacy naming and session service |
+| **161** | **SNMP** (UDP) | Community strings, device and routing detail |
+| **389** | LDAP | Directory enumeration |
+| **445** | **SMB** | Null sessions, shares, relay, MS17-010 |
+| **2049** | **NFS** | No password; `root_squash` decides privesc |
+| **3306** | **MySQL** | Default/empty root, hash dump then crack |
+| **3389** | **RDP** | Exposed remote desktop, credential attacks |
+| **8080** | HTTP proxy / alt web | Old containers, admin consoles |
+
+**A port number is a convention, not a guarantee** — the version is the finding.
+
+### 12.3 Nmap flags — what each one buys you
+
+| Flag | What it does | Cost or caveat |
+|---|---|---|
+| `-sn` | Host discovery only, no port scan | Misses hosts that drop ICMP → add TCP probes |
+| `-Pn` | Skip discovery, treat all hosts as up | Slower, noisier |
+| `-sS` | SYN / half-open scan | Needs raw packets; **still detectable by IDS** |
+| `-sT` | Connect scan via the OS | **No privileges needed**, but slower and **logged** |
+| `-sU` | UDP scan | **Slow**; silence = open or filtered |
+| `-sF` `-sX` `-sN` | FIN / XMAS / NULL | Silence = **open\|filtered**; **Windows resets every port** |
+| `-sA` | ACK scan | Maps the firewall; **never reports open** |
+| `-sW` | Window scan | Depends on a quirk; cross-check |
+| `-sI` | Idle / zombie scan | IPID **+1 closed, +2 open**; hides your address |
+| `-sV` | Service and **version** detection | The input to vulnerability lookup |
+| `-sC` | Default NSE scripts | **Safe**, not "vuln" |
+| `-O` | OS fingerprint | Guess, not proof |
+| `-p-` | All 65,535 TCP ports | Time |
+| `-F` | Top 100 ports | Coverage |
+| `-T4` | Aggressive timing | Can look like an attack |
+| `-oA` | All output formats at once | — |
+| `--reason` | Why Nmap concluded each state | The answer to "how do you know?" |
+
+### 12.4 The six port states — say the reason, not just the label
+
+| State | Meaning | Evidence that produces it |
+|---|---|---|
+| **open** | A service is accepting connections | **SYN-ACK** |
+| **closed** | Reachable, nothing listening | **RST** |
+| **filtered** | A rule blocked the probe; **state unknown** | **No reply**, or ICMP unreachable |
+| **unfiltered** | Reachable, but open and closed look alike | RST to a bare ACK |
+| **open\|filtered** | Cannot separate open from filtered | **Silence** (FIN/NULL/XMAS, UDP) |
+| **closed\|filtered** | Replies fit both | Ambiguous replies |
+
+**Filtered is not safe.** Only a reset proves closed; only a handshake proves open.
+
+### 12.5 Tools — one line each, and the phase they belong to
+
+| Tool | What you get | Phase |
+|---|---|---|
+| `whois` / RDAP | Registrar, dates, **name servers**, DNSSEC | Passive recon |
+| `dig` / `nslookup` / `host` | Any record type from any server; `axfr` for a zone | Passive / DNS enum |
+| `crt.sh` | **Subdomains from certificate logs**, no packet sent | Passive recon |
+| theHarvester | Emails, hosts, subdomains from public sources | Passive recon |
+| Wayback Machine | Removed pages, old staff, old technology | Passive recon |
+| Shodan / Censys | Internet-facing services on an address | Passive recon |
+| recon-ng / Maltego | Automate OSINT; entities and transforms | Passive recon |
+| `nmap -sn` / `traceroute` | Live hosts / the path and where filtering starts | Active recon |
+| netdiscover / `arp-scan` | Local hosts that ignore ICMP | Active recon |
+| masscan | Very fast scanning | Active (needs approval) |
+| `dnsrecon` / `fierce` | std records, `axfr`, brute force, reverse sweep | DNS enumeration |
+| `enum4linux-ng` | SMB users, groups, shares, **password policy** | SMB enumeration |
+| `smbclient` | List and download shares | SMB enumeration |
+| nbtscan / NetExec | NetBIOS names / null session and signing across hosts | SMB enumeration |
+| `onesixtyone` / `snmpwalk` / `snmp-check` | Community strings / the full device tree | SNMP enumeration |
+| `smtp-user-enum` | Valid mail users via VRFY / EXPN / RCPT | SMTP enumeration |
+| `showmount -e` | NFS exports | NFS enumeration |
+| `hydra` | Online password attack (`-l` user, `-P` list, `-t` threads) | Gaining access |
+| `searchsploit` | Exploit code for a version (Exploit-DB) | Gaining access |
+| Metasploit / `msfvenom` | Exploit modules / payload generation | Gaining access |
+| `nikto` | Web server issues: files, versions, headers | Vulnerability scanning |
+| Nessus / OpenVAS | Full vulnerability assessment, credentialed or not | Vulnerability scanning |
+| `john` | Offline hash cracking | Post-exploitation |
+| `tcpdump` | Prove what was actually on the wire | Any phase |
+
+### 12.6 Frameworks and phases — the skeletons you hang answers on
+
+| Thing | Shape |
+|---|---|
+| **CEH phases** | Reconnaissance → Scanning → Gaining Access → Maintaining Access → Covering Tracks (a loop, not a line) |
+| **Cyber Kill Chain** | Recon → Weaponisation → Delivery → Exploitation → Installation → C2 → Actions on Objectives (break **any one** link) |
+| **ATT&CK** | Tactics = the goal (**why**); techniques = the method (**how**); each page carries mitigations and detections |
+| **NIST CSF 2.0** | **Govern** (centre) + Identify, Protect, Detect, Respond, Recover |
+| **Cyber Essentials (SG)** | Measure, Secure, Update, Backup, Respond |
+| **Defence in depth** | Layers, so one failure is not fatal |
+| **Zero trust** | No implicit trust from network location |
+| **The defence loop** | Test → Detect → Remediate → Retest → Improve |
+
+### 12.7 Numbers and legal instruments worth carrying
+
+| Item | Value |
+|---|---|
+| **Risk** | **likelihood × impact** |
+| **Critical finding during a test** | report to the client **within 24 hours** |
+| **Essential Eight patch window** | critical, internet-facing: **48 hours**; MFA required at **maturity level 2** |
+| **Scoping rule of thumb** | up to **20 IPs ≈ 10–15 man-days** |
+| **Default Nmap coverage** | top **1,000** ports ≈ **93% TCP, 49% UDP**; top 100 ≈ 78% TCP |
+| **/24 usable hosts** | **254** |
+| **IPv6 /48** | **2⁸⁰ addresses** — never sweep |
+| **UDP worst case** | 65,536 ports at ~1 ICMP error/sec ≈ **18 hours** |
+| **CMA s2(5)** | consent must come from the person **entitled to control access**, for access **"of the kind in question"** |
+| **CMA offences** | s3 access · s5 modification · s6 interception · **s7 obstruction (DoS)** · s8 access code · **s10 tools with intent** · s13 extraterritorial |
+| **Licensing** | **Cybersecurity Act 2018** — pentesting as a business needs a **CSA licence**, covering firms **and freelancers** |
+| **PDPA** | a tester handling personal data under contract is a **data intermediary** |
+| **Sanitisation** | **NIST SP 800-88** — certificate of sanitisation records what, how, who, witness |
+
+> If a recall item here ever appears in a question, the mark is usually for **what it means in practice**, not for the identifier. Learn the meaning; the name becomes free.
 
 ---
 
