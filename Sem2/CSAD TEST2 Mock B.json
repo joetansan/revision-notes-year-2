@@ -1,0 +1,361 @@
+{
+  "id": "csad-test2-mock-b",
+  "title": "CSAD TEST 2 — Mock Paper B",
+  "course": "CSAD TEST 2 · IT2522/IT2129",
+  "description": "Second full-length mock with a completely different question set: 22 MCQs plus two seven-mark short answers, 60 minutes, 25 marks total. Paper B's short answers cover the other two reported shapes — reading an Nmap command and its output, and explaining the phases of an attack with one tool each.",
+  "timeLimitMinutes": 60,
+  "attemptsAllowed": "Unlimited",
+  "instructions": "Answer all 22 MCQs, then both short answers. Attempt every sub-part: the bracketed numbers show how many separate points each part needs. Written answers are self-marked — read the model answer honestly and award full marks only if you covered the points. Suggested split: 18-20 minutes on Section A, 16-18 minutes per short answer, 5 minutes checking.",
+  "passMarkPercent": 60,
+  "randomize": {
+    "questions": true,
+    "written": true,
+    "options": true
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · SMTP",
+      "points": 0.5,
+      "stem": "Why does a mail server leak valid usernames by design, rather than because of a bug?",
+      "options": [
+        "It must decide for each recipient whether to accept or reject the message, and the reply differs for real and invented mailboxes",
+        "It requires authentication before accepting any message",
+        "It answers every recipient identically, which reveals the domain naming pattern",
+        "It stores all addresses in a public directory that anyone can read"
+      ],
+      "correct": 0,
+      "explanation": "The accept-or-reject decision is the weakness itself: nothing has to be exploited to learn which accounts exist. That is why valid usernames are half of a login and valid addresses are phishing targets. A catch-all domain hides this but returns false positives."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · UDP scanning",
+      "points": 0.5,
+      "stem": "Why is a full UDP scan slow, and why can a silent port not be reported as closed?",
+      "options": [
+        "UDP ports must be probed twice to confirm the state",
+        "UDP packets are larger, so the scan takes longer to send",
+        "There is no handshake, so silence forces timeouts, and ICMP errors are rate-limited; silence could equally be an open service or a filter",
+        "UDP requires authentication, so the scanner must negotiate first"
+      ],
+      "correct": 2,
+      "explanation": "Only an ICMP port-unreachable error proves a UDP port closed, and only a reply proves it open. Everything else is silence, which an open service ignoring an empty probe produces just as readily as a firewall. With errors capped at roughly one per second, all 65,536 ports can take more than eighteen hours."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · Scan types",
+      "points": 0.5,
+      "stem": "What question does an ACK scan answer, and what can it never tell you?",
+      "options": [
+        "Which ports are open behind the firewall; it cannot tell you which are filtered",
+        "Which ports a firewall lets through and whether it is stateful; it can never tell you which ports are open",
+        "Which services are vulnerable; it cannot tell you the patch level",
+        "Which operating system is running; it cannot tell you the service versions"
+      ],
+      "correct": 1,
+      "explanation": "An ACK for a connection that does not exist is unexpected: a stateful firewall drops it while a stateless filter passes it. So a reset means unfiltered and silence means filtered, and since open and closed ports both reset, the scan never reports a port as open. Run it to map the ruleset, then scan again to find the services."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Insider",
+      "points": 0.5,
+      "stem": "Staff paste source code into personal AI accounts to work faster. Which attack class is this, and why is it hard to detect?",
+      "options": [
+        "Passive, because the data leaves without anyone attacking",
+        "Insider, in its accidental form - the access is legitimate, so nothing is exploited and no rule is obviously broken",
+        "Close-in, because the employee is physically inside the building",
+        "Distribution, because a third-party service receives the code"
+      ],
+      "correct": 1,
+      "explanation": "The insider class covers the trusted user who misuses legitimate access, and its accidental form needs no malice at all. Nothing is exploited and the traffic looks like normal work, which is precisely why the risk is handled by policy and data controls rather than by detection alone."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · MFA attacks",
+      "points": 0.5,
+      "stem": "An attacker already holds a user's password and floods them with approval prompts until they tap accept. Name the technique and the control that actually stops it.",
+      "options": [
+        "Brute force; account lockout stops it",
+        "Session hijacking; forcing a re-login stops it",
+        "MFA fatigue or push bombing; phishing-resistant MFA such as FIDO2, because it is not approval-based",
+        "Credential stuffing; a longer password policy stops it"
+      ],
+      "correct": 2,
+      "explanation": "The attacker does not need to break the factor, only to exhaust the user. Number matching is an interim mitigation, but only phishing-resistant MFA removes the approval step entirely, which is also why it resists SIM swap."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · Passive vs active",
+      "points": 0.5,
+      "stem": "Which technique crosses the line from ordinary internet use into active reconnaissance, and why does that matter legally?",
+      "options": [
+        "Reading the company's job adverts on a recruitment site",
+        "A zone transfer attempt or a brute-force DNS sweep - it reaches the target's own servers and appears in their logs",
+        "A single DNS lookup through a public resolver, because it queries a name server",
+        "Searching certificate transparency logs for subdomains"
+      ],
+      "correct": 1,
+      "explanation": "Asking a target's name server hundreds of questions is not ordinary use, so consent must cover access of that kind. Each guess can be logged, and permission to test the web server does not automatically extend to a DNS sweep."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Licensing",
+      "points": 0.5,
+      "stem": "An individual freelancer in Singapore wants to sell penetration testing services. What must they hold, and does working for a licensed firm change it?",
+      "options": [
+        "A CSA licence - it covers companies and individual freelancers, so working for a licensed firm means the employer holds it",
+        "A CREST certification, which replaces the need for any licence",
+        "A police permit, because testing is a controlled activity",
+        "Nothing, because licensing applies only to companies above a certain size"
+      ],
+      "correct": 0,
+      "explanation": "Providing penetration testing as a business is licensed under the Cybersecurity Act, and the definition deliberately includes freelancers and red teaming. A tester employed by a licensed firm is covered by the employer's licence, but a breach of ethics can still put that licence at risk."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · Scan types",
+      "points": 0.5,
+      "stem": "A FIN scan reports every port closed, but a SYN scan of the same host shows two ports open. Which do you trust, and why did the first one fail?",
+      "options": [
+        "The SYN scan - Windows and some network devices reset every probe regardless of state, so all ports look closed",
+        "Neither - the host must be behind a firewall that blocks both",
+        "The FIN scan - the SYN scan was probably rate limited",
+        "The FIN scan - it is stealthier, so it sees the true state"
+      ],
+      "correct": 0,
+      "explanation": "The odd-flag scans depend on RFC-compliant behaviour: a closed port resets any segment that lacks a reset, and an open port drops it silently. Some stacks reset everything, so an all-closed result reflects the stack rather than the services. Only connect and SYN read the handshake directly."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · Archives",
+      "points": 0.5,
+      "stem": "The live site is clean, but the Wayback Machine shows an old staff page and a technology brochure. Why does that matter to a tester?",
+      "options": [
+        "It proves the organisation has poor change control, which is itself a finding",
+        "It is legally unusable, because the content no longer exists",
+        "Removed content still reveals names, roles and the technology stack, which build a credible pretext and a target list",
+        "It only matters if the organisation confirms the pages were real"
+      ],
+      "correct": 2,
+      "explanation": "The archive is a record of what was once published, and organisations rarely rewrite the people and products behind it. Old staff pages give names and roles, old brochures give vendors, and both feed social engineering, which is built from exactly these findings."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · ATT&CK",
+      "points": 0.5,
+      "stem": "Why do testers and defenders report findings against ATT&CK tactics and techniques instead of keeping a plain list of bugs?",
+      "options": [
+        "It gives a shared vocabulary: findings become comparable, and each technique links to mitigations and detection guidance",
+        "It scores severity, so CVSS is no longer needed",
+        "It attributes the attack to a known group",
+        "It replaces the need for a methodology, because the matrix covers every possible attack"
+      ],
+      "correct": 0,
+      "explanation": "ATT&CK is a knowledge base of observed behaviour, not a scoring or attribution tool. Its value is the common language: a finding maps to a technique, and that technique page carries the mitigations and detection analytics that make the next test or control decision concrete."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Defence",
+      "points": 0.5,
+      "stem": "The attacker needs only one way in while the defender must cover every way. What follows from that asymmetry?",
+      "options": [
+        "Concentrate the budget on the single strongest control available",
+        "Remove every internet-facing service, because any exposure is fatal",
+        "Layer people, process and technology so that when one control fails the next still catches the attack",
+        "Prefer detection over prevention, since prevention always fails eventually"
+      ],
+      "correct": 2,
+      "explanation": "One-versus-all is the argument for depth: a phishing email meets the filter, trained staff, MFA, EDR and central logging in turn. A single control, however strong, is a single point of failure, which is exactly what the attacker only needs to find once."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · Vulnerability identification",
+      "points": 0.5,
+      "stem": "A vulnerability scanner reports 31 critical findings. Why is a human still required before this becomes a report?",
+      "options": [
+        "Scanners produce false positives and cannot interpret findings; the tester must confirm exploitability and business impact",
+        "The scanner omits the CVSS score, which the tester must calculate",
+        "Scanners are only licensed for internal networks",
+        "The scanner cannot detect most vulnerabilities, so the tester must find them manually"
+      ],
+      "correct": 0,
+      "explanation": "NIST notes that scanning is highly automated but interpretation of the scanned data is not. The scanner compares versions and configurations against known weaknesses, and naming which of those actually matters, and what an attacker could reach with them, is the judgement the client is paying for."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Disclosure",
+      "points": 0.5,
+      "stem": "You are using a government app and the screen shows another person's name and details. Which route do you take, and what must you not do?",
+      "options": [
+        "Report it to the app store, because the vendor is responsible",
+        "Report it through the bug bounty programme, and test the flaw to confirm it first",
+        "Post it publicly so the agency fixes it faster, then report it",
+        "Report it through the vulnerability disclosure programme, and do not test, exploit, download data or disclose it publicly"
+      ],
+      "correct": 3,
+      "explanation": "A VDP is report-only: it gives a route to the owner and explicitly no exemption from liability, so testing or downloading data would still be unauthorised. Public disclosure before a fix is also out. Only a bug bounty, within its listed systems and techniques, grants permission to test."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · IP registry",
+      "points": 0.5,
+      "stem": "A domain resolves to an address inside a provider's large range. What does that tell you about scope?",
+      "options": [
+        "The range belongs to the provider, not the client, so it is not the client's to authorise",
+        "Scope is irrelevant once a domain resolves to an address",
+        "The client owns the range, because their domain resolves into it",
+        "The provider's range is in scope, because the client uses their service"
+      ],
+      "correct": 0,
+      "explanation": "A shared or CDN address is one of many customers on the same infrastructure. Scanning it would probe systems outside the contract, which is why you resolve several hosts and confirm the client's own ranges before setting scope."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · SMB",
+      "points": 0.5,
+      "stem": "Why does the absence of SMB signing matter during a test?",
+      "options": [
+        "Without signing, null sessions always succeed",
+        "Without signing, a captured NTLM authentication can be relayed to another host and used to run code there",
+        "Without signing, SMBv1 is enabled by default",
+        "Without signing, SMB traffic is unencrypted and can be read directly"
+      ],
+      "correct": 1,
+      "explanation": "Signing protects each message and binds it to the session. With signing not required, a relay attack can pass a captured login to another machine, which is why the enumeration output reports the dialect and signing status as a finding in its own right."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Assessment types",
+      "points": 0.5,
+      "stem": "A client needs to show conformance to a security standard, and the reviewer will need to see policies, procedures and interviews as evidence. Which assessment fits, and why not a scanner?",
+      "options": [
+        "A red team exercise, because it tests the whole organisation",
+        "A vulnerability assessment, because a scanner covers policies as well as hosts",
+        "A penetration test, because exploitation proves the policies work",
+        "A security audit - it is evidence-based and measured against criteria, and it is the only one that reviews policy"
+      ],
+      "correct": 3,
+      "explanation": "A vulnerability assessment is technical and does not review policies; a pentest proves exploitability rather than conformance. The audit is independent, evidence-based, measured against a standard or the company's own policy, and gathers evidence from interviews, documents and records."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Hats",
+      "points": 0.5,
+      "stem": "What separates a white hat from a black hat, and why is intent not enough on its own?",
+      "options": [
+        "Employment - white hats are always contractors and black hats never are",
+        "Authorisation plus intent - a white hat has written permission and aims to improve security, while good intent without permission is still a crime",
+        "Technical skill - white hats are more capable than black hats",
+        "Intent alone - a helpful motive makes any access lawful"
+      ],
+      "correct": 1,
+      "explanation": "Two questions separate the hats: authorised, and what is the intent. But only the authorisation column decides legality, which is why a grey hat with helpful intentions is still exposed under the Computer Misuse Act. Box colours describe the test, not the person."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · Social engineering",
+      "points": 0.5,
+      "stem": "Why is a call-back rule stronger than awareness training alone?",
+      "options": [
+        "It stops shoulder surfing and dumpster diving as well",
+        "It is a procedure that needs no judgement under pressure, while training asks a junior employee to challenge someone claiming authority",
+        "It removes the need for any technical phishing controls",
+        "It is cheaper to run than a training programme"
+      ],
+      "correct": 1,
+      "explanation": "Training asks for exactly the judgement people are most reluctant to make, and blaming users does not work. A rule the help desk can point to ends the argument with a caller, which is why NCSC measures how many people report a phish rather than how many click."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Pentester limits",
+      "points": 0.5,
+      "stem": "After the report is delivered, the client asks you to patch the SQL injection yourself because your team found it. What is the correct response?",
+      "options": [
+        "Accept, because the tester understands the flaw better than the client's developers",
+        "Decline, and also refuse to retest the fix afterwards",
+        "Accept, provided the patch is applied outside business hours",
+        "Decline - the tester recommends and verifies, while the client owns the fix through change management"
+      ],
+      "correct": 3,
+      "explanation": "Production changes go through the client's change management, and risk acceptance is the client's decision. The tester still helps: explains the finding, advises on the fix, and retests it. What the tester does not do is take over the client's job."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Covering tracks",
+      "points": 0.5,
+      "stem": "Why is shipping logs off the host in near real time more valuable than keeping them only on the machine they describe?",
+      "options": [
+        "It makes the logs admissible in court, which local logs are not",
+        "It compresses the logs, so more history fits on the disk",
+        "It removes the need for log retention policies",
+        "Deleting local logs cannot erase the copy, and the deletion itself becomes a visible signal"
+      ],
+      "correct": 3,
+      "explanation": "If the only copy is on the compromised host, the intruder can delete the evidence, and Mandiant notes that short retention blinds organisations to long intrusions. A remote copy preserves the record and turns the deletion into an alarm, because normal users do not clear logs."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · Certificate transparency",
+      "points": 0.5,
+      "stem": "A certificate transparency search lists two hosts for a domain whose zone holds forty. Why the gap, and what do you pair it with?",
+      "options": [
+        "The logs are incomplete because they are rate limited; pair it with a second search engine",
+        "The search is active and was blocked, so pair it with a passive technique",
+        "Certificates only reveal the names written into them; pair it with DNS brute force or a transfer to reach the rest",
+        "A wildcard certificate hides every name, so nothing further is discoverable"
+      ],
+      "correct": 2,
+      "explanation": "A certificate shows only the names placed on it, so internal hosts and wildcard-covered names never appear. CT is free, passive intelligence and never a complete inventory, which is why it is combined with DNS enumeration rather than relied on alone."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · Enumeration",
+      "points": 0.5,
+      "stem": "What does enumeration add that a port scan cannot, and why does that change the next phase?",
+      "options": [
+        "It finds ports the first scan missed, so the map is complete",
+        "It fingerprints the operating system more accurately than Nmap",
+        "It proves which vulnerabilities are exploitable on each service",
+        "It queries each service to extract users, shares and policy, turning 'this port is open' into 'these are the accounts behind it'"
+      ],
+      "correct": 3,
+      "explanation": "Enumeration connects to the service and asks it questions: DNS for host names, SMB for users and shares, SNMP for interfaces, SMTP for addresses. Three of those four can hand over usernames, which is what makes password attacks possible afterwards."
+    },
+    {
+      "type": "written",
+      "topic": "Wk 5–6 · Nmap and service analysis",
+      "points": 7,
+      "stem": "**Read the scan (7 marks).**\n\n`nmap -Pn -sC -sV -p- 10.20.30.40`\n\nOutput: `22/tcp open ssh OpenSSH 8.2p1 Ubuntu` · `80/tcp open http Apache httpd 2.4.49` · `445/tcp open netbios-ssn Samba smbd 3.0.20-Debian` · `3389/tcp open ms-wbt-server xrdp` · `8080/tcp open http-proxy Jetty 9.4.43`\n\n**(a)** Explain what `-Pn`, `-sC`, `-sV` and `-p-` each do, and why a tester would use each. [4]\n**(b)** Identify two services a pentester would be attracted to. Give the port and say why. [2]\n**(c)** Write the command to enumerate the SMB service on port 445. [1]",
+      "modelAnswer": "**(a)** `-Pn` skips host discovery and treats the host as up, because many hosts and firewalls drop ICMP and a normal scan would report the target down; it costs time and noise. `-sC` runs the default NSE script set, which adds safe non-intrusive checks such as banners and service titles; it is default, not vuln. `-sV` probes open ports for service and version detection, because a service can run on a non-standard port so the port number alone can lie, and its output is what a vulnerability scan compares against CVE and NVD. `-p-` scans all 65,535 TCP ports instead of the top 1,000, so hidden services on odd ports are not missed.\n\n**(b)** 445 SMB: null sessions list users, groups and shares, guest shares expose files, RID cycling enumerates accounts, and this Samba 3.0.20 build is old enough to map to known CVEs. 3389 RDP: exposed remote desktop invites credential attacks and remote-code-execution flaws. Also acceptable: 80 Apache 2.4.49, the version affected by CVE-2021-41773, or 8080 Jetty, an older web container with an admin surface.\n\n**(c)** `enum4linux-ng -A 10.20.30.40` (or `smbclient -L //10.20.30.40 -N`, or `nmap --script smb-enum-shares,smb-enum-users -p445 10.20.30.40`).",
+      "keywords": [
+        "-Pn",
+        "host discovery",
+        "-sC",
+        "scripts",
+        "-sV",
+        "version",
+        "-p-",
+        "SMB",
+        "445",
+        "enum4linux"
+      ]
+    },
+    {
+      "type": "written",
+      "topic": "Wk 2 · Methodology",
+      "points": 7,
+      "stem": "**The phases of an attack (7 marks).**\n\n**(a)** Name the five phases, in order, as described by EC-Council. [2]\n**(b)** Explain the difference between reconnaissance and scanning, including what each produces. [2]\n**(c)** Give one common tool for each of reconnaissance, scanning and gaining access, and state what each tool does. [3]",
+      "modelAnswer": "**(a)** 1 Reconnaissance, 2 Scanning, 3 Gaining Access, 4 Maintaining Access, 5 Covering Tracks.\n\n**(b)** Reconnaissance gathers information about the target before touching it: passive first, with no contact, then active, which interacts with the target. It produces entry points, people, domains and address ranges. Scanning probes the live hosts for open ports, services and versions, and produces the live-host list, open ports, service versions and an OS guess. Recon answers what exists and who works there; scanning answers what is open and what runs.\n\n**(c)** Reconnaissance: `whois`/RDAP, which returns the registrar, creation and expiry dates and the name servers. Scanning: `nmap`, which finds live hosts, open ports and service versions. Gaining access: Metasploit, which runs an exploit module against the version found and delivers a payload; `hydra` (online password attack) and `searchsploit` (find exploit code for a version) are also acceptable.\n\n**Extra mark if offered:** an authorised tester behaves differently in every phase. It proves the flaw with a minimum-data proof of concept, records every account and tool it creates, removes them at the end, and never destroys the client's logs. Maintaining access and covering tracks are where the difference is sharpest: an attacker plants hidden backdoors and deletes logs, a tester documents and cleans up.",
+      "keywords": [
+        "reconnaissance",
+        "scanning",
+        "gaining access",
+        "maintaining access",
+        "covering tracks",
+        "nmap",
+        "metasploit",
+        "whois"
+      ]
+    }
+  ]
+}
