@@ -1,0 +1,361 @@
+{
+  "id": "csad-test2-mock-a",
+  "title": "CSAD TEST 2 — Mock Paper A",
+  "course": "CSAD TEST 2 · IT2522/IT2129",
+  "description": "Full-length mock in the reported exam shape: 22 multiple-choice (0.5 mark each) plus two seven-mark short answers, 60 minutes, 25 marks total. Paper A's short answers are the two shapes students reported most often — reconnaissance versus scanning, and a line-by-line Linux command decomposition.",
+  "timeLimitMinutes": 60,
+  "attemptsAllowed": "Unlimited",
+  "instructions": "Answer all 22 MCQs, then both short answers. Attempt every sub-part: the bracketed numbers show how many separate points each part needs. Written answers are self-marked — read the model answer honestly and award full marks only if you covered the points. Suggested split: 18-20 minutes on Section A, 16-18 minutes per short answer, 5 minutes checking.",
+  "passMarkPercent": 60,
+  "randomize": {
+    "questions": true,
+    "written": true,
+    "options": true
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · Reconnaissance",
+      "points": 0.5,
+      "stem": "Which question does reconnaissance answer, as distinct from scanning?",
+      "options": [
+        "Which ports are open and which service versions are running",
+        "Which weakness is exploitable and what the business impact is",
+        "Which accounts hold administrative rights on each host",
+        "What exists, who works there, and what the organisation talks about"
+      ],
+      "correct": 3,
+      "explanation": "Reconnaissance finds entry points, the organisation's people and vocabulary, and the technical footprint. Ports and versions come from scanning, exploitability from the pentest, and privilege from enumeration and exploitation."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Passive vs active",
+      "points": 0.5,
+      "stem": "Which activity is passive, and what makes that legally significant?",
+      "options": [
+        "Querying a registry or certificate log - no packet reaches the target, so nothing appears in their logs",
+        "Reading the target's website through a proxy, because the proxy hides your address",
+        "A ping sweep with a one-second delay, because it is slow enough to go unnoticed",
+        "A DNS lookup against the target's own name server, because it looks like ordinary traffic"
+      ],
+      "correct": 0,
+      "explanation": "Passive means no contact: the query goes to a third party, so the target's systems never see it and no permission beyond ordinary research is implied. A DNS query to the target's own server, a sweep, and a proxied request all touch the target and can be logged."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · DNS enumeration",
+      "points": 0.5,
+      "stem": "A zone transfer succeeds against the client's name server. What have you obtained, and why is it a finding in its own right?",
+      "options": [
+        "Every record in the zone, internal names included - the network layout is exposed without any exploit",
+        "Only the records the requesting host is authorised to read",
+        "A copy of the registrar's contact details for the domain",
+        "Nothing useful, because a transfer only carries public records"
+      ],
+      "correct": 0,
+      "explanation": "AXFR copies the entire zone from primary to secondary, and the same file defines public services and internal hosts. That is exactly why allow-transfer lists, TSIG and split-horizon DNS exist: a leaked zone maps the inside of the network with no vulnerability exploited."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · Large scans",
+      "points": 0.5,
+      "stem": "A client wants 4,000 hosts scanned over one weekend. What are the two defensible ways to cut the work, and what does each cost?",
+      "options": [
+        "Raise the scan rate and skip host discovery; the only cost is a longer report",
+        "Run the scan without a sniffer; the cost is a slightly less accurate port list",
+        "Scan only the first address of each subnet; the cost is nothing if hosts are alike",
+        "Sample hosts or sample ports; the sample may miss a flaw unique to an untested host, or leave UDP and unusual ports uncovered"
+      ],
+      "correct": 3,
+      "explanation": "NIST accepts sampling a small set of similarly configured hosts, or the ports that matter, because both are nearly as effective on managed estates. The cost is coverage: a unique host escapes a host sample, and the top 1,000 ports catch only about half of UDP. Ruleset review avoids both costs but loses the black-box view."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · DNS records",
+      "points": 0.5,
+      "stem": "You want to know who handles a target's email, and you want to know which cloud services it uses. Which records answer those two questions?",
+      "options": [
+        "MX for the mail provider; TXT records for SPF and for provider verification tokens",
+        "CNAME for the mail provider; PTR for the cloud services",
+        "NS for the mail provider; SOA for the cloud services",
+        "A records for both, because every service has an address"
+      ],
+      "correct": 0,
+      "explanation": "MX names the mail exchangers, so it identifies the mail provider. TXT carries SPF, which lists what may send mail for the domain, plus verification tokens that name cloud services. Two queries can reveal both the mail host and the cloud estate without touching the organisation's own servers."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · War dialing",
+      "points": 0.5,
+      "stem": "A server kept a modem and phone line for backup access. Why did that defeat the organisation's firewall investment?",
+      "options": [
+        "The modem used a source port the firewall allowed by default",
+        "The firewall controls only IP traffic; the modem is a second path around every IP control",
+        "The modem encrypted its traffic, so the firewall could not inspect it",
+        "The firewall rules for that server had been misconfigured"
+      ],
+      "correct": 1,
+      "explanation": "A firewall guards one path and nothing else. That is why war dialing found forgotten dial-in access, and why the modern equivalent is an exposed controller, a VoIP extension or a forgotten VPN, all of which route around the controls rather than through them."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · SNMP",
+      "points": 0.5,
+      "stem": "A device answers SNMPv2c with a long, non-default community string. Is that sufficient protection, and why?",
+      "options": [
+        "Yes, provided the string mixes upper case, lower case and digits",
+        "No - v1 and v2c send the string in plaintext, so it can be sniffed; v3 authPriv is required",
+        "Yes - a long, non-default string is as strong as a password",
+        "No, but only because SNMP should always be disabled entirely"
+      ],
+      "correct": 1,
+      "explanation": "The weakness is the protocol rather than the string: v1 and v2c pass it in the clear, and a successful SET changes device configuration. Only v3 authPriv both authenticates and encrypts, which is why default strings keep appearing in compromise reports."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Ethics and escalation",
+      "points": 0.5,
+      "stem": "While testing a web server you find a file and a script that your team did not upload. What do you do?",
+      "options": [
+        "Delete them, because cleaning up artefacts is part of the tester's job",
+        "Use the script to extend your own access, since the host is in scope",
+        "Stop, preserve the evidence, and escalate to the agreed client contact - someone else may already be inside",
+        "Carry on testing and mention it in the report next week"
+      ],
+      "correct": 2,
+      "explanation": "A stranger's backdoor means a real intruder, not a finding. You must not destroy the evidence and must not keep exploiting. Testers remove their own artefacts and never the client's, and a sign that an attacker is already inside is a hard stop."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Kill Chain",
+      "points": 0.5,
+      "stem": "An employee is sent a fake invoice, but the attachment is quarantined before it reaches the inbox. Which link broke, and why does that matter?",
+      "options": [
+        "Installation - the malware could not establish persistence",
+        "Delivery - the payload never reached the victim, so nothing after it could happen",
+        "Exploitation - the vulnerability was never triggered",
+        "Weaponisation - the attacker failed to build a working payload"
+      ],
+      "correct": 1,
+      "explanation": "Nothing was delivered, so exploitation could not occur. The Kill Chain is a chain of dependencies: the attacker must complete every link, so breaking any one of them stops the intrusion. That is why a single well-placed control is enough at the right stage."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Box types",
+      "points": 0.5,
+      "stem": "A client wants the most realistic picture of what an outside attacker could achieve, and accepts that coverage will be incomplete. Which box type fits, and what does it cost?",
+      "options": [
+        "Internal testing - because realism requires being inside the network",
+        "Grey box - the only type that models a real outsider",
+        "Black box - highest realism, but limited time goes on reconnaissance so coverage is lowest",
+        "White box - highest realism, because the tester sees everything"
+      ],
+      "correct": 2,
+      "explanation": "Realism and coverage run in opposite directions: the more the tester is told, the less realistic the test but the more ground it covers. Black box models an outsider best, and much of the limited time is spent on reconnaissance rather than on the interesting depths."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · Tool choice",
+      "points": 0.5,
+      "stem": "You have nothing but a company's domain name. Which lookup gives you the registrar, the creation date and the name servers, and why does the name server field matter most?",
+      "options": [
+        "A certificate transparency search, because it reveals every host on the domain",
+        "A zone transfer, because it returns the whole zone in one query",
+        "A reverse IP lookup, because it lists other domains on the same address",
+        "A WHOIS or RDAP lookup - the name servers tell you who hosts the organisation's DNS"
+      ],
+      "correct": 3,
+      "explanation": "RDAP and WHOIS are the registration record: registrar, dates, status, name servers. The name servers are the most useful field because they name the DNS provider, which shapes where you look next. Certificate transparency gives names rather than registration data, and a transfer depends on the target misconfiguring its server."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Risk",
+      "points": 0.5,
+      "stem": "A pentest finds an easily exploited flaw on the staff canteen menu server, and a hard-to-exploit flaw in the payroll database. Management can fund one fix this quarter. Which is the bigger risk, and why?",
+      "options": [
+        "Both equally, because risk depends on how many users are affected",
+        "The canteen flaw - an easily exploited bug is always the bigger risk",
+        "Neither - risk is decided by the CVSS base score alone",
+        "The payroll flaw - impact on the business outweighs ease of exploitation"
+      ],
+      "correct": 3,
+      "explanation": "Risk is likelihood multiplied by impact. An easy exploit on a low-value system can rank below a hard exploit in a system holding payroll data, because impact (customer data, money, reputation, ability to operate) dominates the product. That product is what prioritisation and CVSS are trying to express, not exploitability on its own."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · Version detection",
+      "points": 0.5,
+      "stem": "Two different hosts both report port 8080 open. Why is version detection essential before writing the finding?",
+      "options": [
+        "Version detection only matters for UDP services",
+        "A port number is only a convention; the version identifies the actual software and therefore the actual weakness",
+        "Port 8080 always means a proxy, so the finding is the same on both hosts",
+        "Version detection is optional, because open ports are the finding"
+      ],
+      "correct": 1,
+      "explanation": "An administrator can run any service on any port, so the number alone cannot tell you what is there or whether it is vulnerable. The version is what a vulnerability scan compares against CVE and NVD, and it is what makes a finding specific enough to act on."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Scope",
+      "points": 0.5,
+      "stem": "Your contract covers a web application. During testing you notice the same host exposes an internet-facing mail server that is not in scope. What is the correct action?",
+      "options": [
+        "Report it straight to the mail server vendor instead of the client",
+        "Ignore it and say nothing, since it is out of scope",
+        "Stop, record it as an observation, and ask the client's risk owner to extend scope in writing",
+        "Test it briefly, because the mail server sits on a host you were already authorised to touch"
+      ],
+      "correct": 2,
+      "explanation": "Consent is limited to access of the kind in question, so web-app testing is not permission to test mail. The client's risk owner decides whether to expand scope or record it as a limitation of the test. Testing it briefly is precisely the mistake the Act punishes."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · SMB enumeration",
+      "points": 0.5,
+      "stem": "A null session succeeds against an SMB host. Beyond listing shares, why does the password policy it returns matter so much?",
+      "options": [
+        "It sets how many guesses a later password attack gets before lockout, so it shapes the whole plan",
+        "It reveals the administrator's password directly",
+        "It shows that SMB signing is disabled, enabling relay",
+        "It proves the host is a domain controller"
+      ],
+      "correct": 0,
+      "explanation": "Enumeration exists to feed the next phase. The password policy decides whether spraying or brute force is viable and how many attempts you get, which is why a successful null session is a reportable finding even when the shares hold nothing interesting."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Assessment types",
+      "points": 0.5,
+      "stem": "A client gets a scanner report with 400 findings and asks which ones are actually exploitable. Why is the scanner report not enough, and what kind of work answers the question?",
+      "options": [
+        "An audit answers it, because the audit reviews policies and procedures",
+        "A scanner lists candidates with high false-positive rates; proving exploitability needs manual penetration testing",
+        "A second scanner, because two tools never report the same findings",
+        "The scanner is enough, because every reported finding is a real vulnerability"
+      ],
+      "correct": 1,
+      "explanation": "NIST warns that scanners have high false-positive rates, and port scanners specifically 'do not identify vulnerabilities'. A vulnerability assessment gives breadth; only a penetration test gives depth, proving the weakness can be exploited and what an attacker reaches with it."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · ARP",
+      "points": 0.5,
+      "stem": "On the client's LAN ping finds twelve hosts while ARP discovery finds nineteen. What explains the difference, and where does ARP stop working?",
+      "options": [
+        "ARP found hosts in other subnets; it stops working behind a stateful firewall",
+        "Those seven drop ICMP but cannot ignore ARP; ARP does not cross routers",
+        "ARP is faster, so it reaches more addresses; it stops working on wireless",
+        "Ping only finds hosts that permit echo; ARP works across any routed network"
+      ],
+      "correct": 1,
+      "explanation": "A host can block ping and still speak on the segment, so it must answer ARP. Broadcasts stay inside one segment, which is the limit: for remote servers you fall back to IP probes such as TCP SYN and ACK alongside ICMP."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · Scan choice",
+      "points": 0.5,
+      "stem": "A tester has no raw-packet privileges on the machine. Which TCP scan can they still run, and what does it cost?",
+      "options": [
+        "The SYN scan, which costs nothing because it never completes a handshake",
+        "The idle scan, which costs only the use of a quiet zombie host",
+        "The ACK scan, which costs nothing because it never opens a connection",
+        "The connect scan, which uses the operating system's own connection call; it is slower and more likely to be logged"
+      ],
+      "correct": 3,
+      "explanation": "The connect scan needs no privileges because the operating system builds the packets, but a completed connection is visible to the service and usually logged, and open ports cost two extra packets. SYN, ACK, idle and the odd-flag scans all craft raw packets."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · Port states",
+      "points": 0.5,
+      "stem": "A scan reports a port as filtered, and the client asks whether the service behind it is patched. Why can you not answer?",
+      "options": [
+        "Filtered means the host is down, so the question is moot",
+        "Filtered means open but unresponsive, so patching is urgent",
+        "Filtered means unknown - a firewall or router rule blocked the probe, so no evidence came back",
+        "Filtered means closed, so there is no service to patch"
+      ],
+      "correct": 2,
+      "explanation": "Only a reset proves a port is closed, and only a handshake proves it is open. Filtered records the absence of evidence, which is why an uncertain state is a result to follow up with another scan type rather than a verdict. Reporting it as closed is the classic error."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Kill Chain",
+      "points": 0.5,
+      "stem": "Malware on a workstation is seen making periodic HTTPS requests to an unfamiliar domain. Which Kill Chain link is this, and what breaks it?",
+      "options": [
+        "Command and Control - block and monitor outbound connections",
+        "Installation - turn on application allowlisting",
+        "Actions on Objectives - restore from the last good backup",
+        "Delivery - add the domain to the email filter"
+      ],
+      "correct": 0,
+      "explanation": "Periodic callbacks are command and control: the implant checking in for instructions. Delivery and installation have already happened, so filtering email or allowlisting cannot stop an existing beacon. Outbound filtering and monitoring can."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Attack classes",
+      "points": 0.5,
+      "stem": "A malicious commit is merged into a widely used open-source library and ships in its next release. Why is this class of attack disproportionately dangerous?",
+      "options": [
+        "One supplier compromise reaches every customer, who installs the malware themselves as a normal update",
+        "It is easy to spot because the release is cryptographically signed",
+        "It needs no technical skill, so it is always opportunistic",
+        "It only affects the supplier, so the blast radius stays small"
+      ],
+      "correct": 0,
+      "explanation": "This is a distribution or supply-chain attack, and the scaling is the point: victims pull the payload through their own trusted update path. Third parties featured in 48% of breaches, which is why supplier assessment exists as a test type of its own."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Bug bounty scope",
+      "points": 0.5,
+      "stem": "A researcher joins a government bug bounty programme, finds a genuine flaw in a listed system, but used a technique the programme explicitly bans. What is their legal position?",
+      "options": [
+        "Lawful, because the finding was genuine and reported responsibly",
+        "Lawful, because a bug bounty programme overrides the Computer Misuse Act",
+        "Unauthorised - permission covers only the listed systems and the allowed techniques",
+        "Authorised - the system was in scope, so the technique does not matter"
+      ],
+      "correct": 2,
+      "explanation": "A bounty grants permission only within its terms. Step outside the listed systems or the permitted techniques, with denial of service the usual exclusion, and you are back to unauthorised access whatever the quality of the finding. Consent is always for access of a particular kind."
+    },
+    {
+      "type": "written",
+      "topic": "Wk 4–6 · Reconnaissance vs scanning",
+      "points": 7,
+      "stem": "**Compare the first two phases (7 marks).** A client has asked your team to begin a network penetration test, and you must brief the junior testers.\n\n**(a)** State the objective of **reconnaissance** and the objective of **scanning**. [2]\n**(b)** Describe the information gathered in each phase. [2]\n**(c)** Name **two tools or techniques** used in **each** phase, and say what each one gives you. [2]\n**(d)** Explain how these two phases enable vulnerability analysis and exploitation. [1]",
+      "modelAnswer": "**Reconnaissance** is the preliminary survey of the target that gathers information before any attack; **scanning** probes the live hosts that recon found to discover what they offer.\n\n**(a) Objectives.** Recon aims to find the entry points (physical, electronic and human), learn the organisation's people, structure and vocabulary, map the technical side (domains, address ranges, servers, services) and spot weak points and patterns of behaviour. Scanning aims to verify that a host exists, find ports that accept connections and name the service behind each port. NIST's split matters: port scanners identify hosts, ports, services and applications, but they do not identify vulnerabilities.\n\n**(b) Information.** Recon yields domains and address ranges, subdomain names, people and email patterns, providers (DNS host, mail host, cloud services) and technology in use. Scanning yields live hosts, open, closed and filtered ports, service names and versions, an OS guess and from those candidate weaknesses.\n\n**(c) Tools.** Recon: `whois`/RDAP gives the registrar, dates and name servers; `crt.sh` lists subdomains from public certificate logs without touching the target. Scanning: `nmap` gives host discovery, open ports and versions with -sV; `dnsrecon` gives DNS records, a zone transfer or a brute-force sweep.\n\n**(d) Link forward.** Recon supplies the scope and the names, so the domain found passively tells you which servers to scan. Scanning supplies the targets and the versions: the open ports tell enumeration what to interrogate, and the service versions are exactly what the vulnerability scan compares against CVE and NVD. Exploitation then uses that version to choose an exploit. Every phase feeds the next, and each new foothold starts the cycle again.",
+      "keywords": [
+        "entry points",
+        "ports",
+        "versions",
+        "CVE",
+        "whois",
+        "crt.sh",
+        "nmap",
+        "enumeration",
+        "scope"
+      ]
+    },
+    {
+      "type": "written",
+      "topic": "Wk 2 · Pipelines and redirection",
+      "points": 7,
+      "stem": "**Explain the command line (7 marks).** A junior analyst has written this on the client's Kali VM:\n\n`grep \"Failed password\" /var/log/auth.log | tr -d '[:punct:]' > failed.txt`\n\n**(a)** Explain what `grep`, the pattern `\"Failed password\"`, and `/var/log/auth.log` each do. [3]\n**(b)** Explain what the pipe, `tr`, the option `-d`, and the set `'[:punct:]'` each do. [3]\n**(c)** Explain `>` and `failed.txt`, then state in one sentence what the whole line achieves. [1]",
+      "modelAnswer": "**(a)** `grep` searches its input line by line and prints every line that matches a pattern; it is case-sensitive by default. `\"Failed password\"` is the pattern, quoted so the space stays inside one argument. `/var/log/auth.log` is the input file: the Debian/Ubuntu log of authentication events such as SSH logins, sudo and failed passwords.\n\n**(b)** The pipe sends the standard output of `grep` into the standard input of `tr`, so no temporary file is needed. `tr` translates characters and reads standard input only, which is why it needs a pipe or `<`. `-d` is delete mode: instead of translating, it removes every occurrence of the characters in the set, and with `-d` you give one set rather than two. `'[:punct:]'` is that set: the punctuation character class, quoted so the shell does not expand the brackets.\n\n**(c)** `>` redirects standard output to a file and overwrites it, and `failed.txt` is that output file. Whole line: search the authentication log for failed-password lines, delete all punctuation from them, and save the cleaned result to `failed.txt`.\n\n**Worth saying:** deleting `[:punct:]` also deletes the colon, dot and slash, so timestamps and IP addresses become unreadable. The file is fine for counting but useless for attribution. To count instead, use `grep -c`; to replace a string rather than a character, use `sed 's/OLD/NEW/g'`.",
+      "keywords": [
+        "pattern",
+        "stdin",
+        "stdout",
+        "pipe",
+        "-d",
+        "delete",
+        "character class",
+        "overwrite",
+        "sed"
+      ]
+    }
+  ]
+}
