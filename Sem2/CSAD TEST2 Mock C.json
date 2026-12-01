@@ -1,0 +1,361 @@
+{
+  "id": "csad-test2-mock-c",
+  "title": "CSAD TEST 2 — Mock Paper C",
+  "course": "CSAD TEST 2 · IT2522/IT2129",
+  "description": "Third mock, built to the most recently reported paper shape: an MCQ section weighted towards reading a Linux command or Nmap option and knowing what it does, plus a methodology SAQ and an Nmap-definition SAQ. 22 MCQ plus two seven-mark written answers, 60 minutes, 25 marks.",
+  "timeLimitMinutes": 60,
+  "attemptsAllowed": "Unlimited",
+  "instructions": "Answer all 22 MCQs, then both short answers. Do not assume Section A is the easy half: it was reported as harder than the SAQs, so give it 20-22 minutes. Written answers are self-marked, so read the model answer honestly.",
+  "passMarkPercent": 60,
+  "randomize": {
+    "questions": true,
+    "written": true,
+    "options": true
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Passive vs active",
+      "points": 0.5,
+      "stem": "Which of these touches the target's own systems?",
+      "options": [
+        "Reading an archived copy of their staff page",
+        "A ping sweep of the client's address range",
+        "Searching certificate transparency logs for subdomains",
+        "Looking up the domain in a public registry"
+      ],
+      "correct": 1,
+      "explanation": "A sweep sends packets to every address and can be logged, so it is active and needs written authorisation. Archives, certificate logs and registries are all third-party data that never reaches the target."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · tr -d",
+      "points": 0.5,
+      "stem": "What does `tr -d '[:punct:]' < quotes > nopunct` do?",
+      "options": [
+        "Deletes every punctuation character from the file, reading standard input and writing to a new file",
+        "Replaces punctuation with spaces and edits the file in place",
+        "Counts the punctuation characters in the file",
+        "Translates punctuation into other characters"
+      ],
+      "correct": 0,
+      "explanation": "`tr` reads standard input only, which is why the `<` redirect is required. `-d` deletes the characters in the set rather than translating them, and `>` writes the result out. To replace a string rather than characters you need sed."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Reporting",
+      "points": 0.5,
+      "stem": "Why should a report describe a missing call-back rule instead of naming the staff who fell for a pretext?",
+      "options": [
+        "Individuals cannot be named without a court order",
+        "Findings are meant to improve security, not to single out individuals",
+        "The report is only read by the IT department",
+        "Naming staff is a data protection breach in every case"
+      ],
+      "correct": 1,
+      "explanation": "Reporting the process weakness gives the client something they can fix, and it keeps the report about controls rather than blame. That is also why phishing metrics count how many people reported the message, not how many clicked."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · Scanning",
+      "points": 0.5,
+      "stem": "Why should you scan the address rather than the hostname?",
+      "options": [
+        "A name can resolve to several machines, so results from two runs blend and may contradict each other",
+        "Scanning a name is unauthorised under the Act",
+        "Nmap will not scan a hostname at all",
+        "Names resolve more slowly, so the scan times out"
+      ],
+      "correct": 0,
+      "explanation": "One name, many machines: load balancing means two runs can hit different servers. Resolve once, list every address, then scan only the addresses the client has put in scope."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · nmap combination",
+      "points": 0.5,
+      "stem": "What does `nmap -Pn -p- -sV 10.10.10.5` do?",
+      "options": [
+        "Skips host discovery, scans all 65,535 TCP ports, and identifies service versions",
+        "Scans the top 100 ports and the operating system",
+        "Performs host discovery only",
+        "Scans UDP ports with default scripts"
+      ],
+      "correct": 0,
+      "explanation": "`-Pn` treats the host as up so a blocked ping does not hide it, `-p-` covers every port rather than the top 1,000, and `-sV` turns open ports into named versions that can be compared with CVE data."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · grep -c",
+      "points": 0.5,
+      "stem": "What does `grep -c \"ERROR\" app.log` print?",
+      "options": [
+        "The line numbers of every match",
+        "The lines that contain ERROR",
+        "The number of words in the file",
+        "The number of lines that contain ERROR"
+      ],
+      "correct": 3,
+      "explanation": "`-c` counts matching lines instead of printing them. `-n` is the flag that adds line numbers, and `-v` inverts the match."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · enum4linux",
+      "points": 0.5,
+      "stem": "What does `enum4linux-ng -A 10.10.10.5` return?",
+      "options": [
+        "A DNS zone transfer attempt",
+        "A full TCP port scan with versions",
+        "SMB enumeration: users, groups, shares, password policy and OS information",
+        "An SNMP walk of the device tree"
+      ],
+      "correct": 2,
+      "explanation": "It wraps the Samba tools and runs all the basic null-session queries. The password policy matters most, because it tells you how many guesses a later attack gets before lockout."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · chmod",
+      "points": 0.5,
+      "stem": "Why does SSH refuse to use a private key with mode 644, and what fixes it?",
+      "options": [
+        "Any other user could read it, so SSH requires owner-only access: chmod 600",
+        "SSH requires the key in /etc/ssh: move the file",
+        "SSH requires the key to be owned by root: chown root",
+        "SSH requires keys to be executable: chmod 755"
+      ],
+      "correct": 0,
+      "explanation": "644 means group and others can read the key, and anyone who can read it can sign in as you. 600 is read and write for the owner only, which is the numeric form of rw-------."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Attack classes",
+      "points": 0.5,
+      "stem": "An administrator who is leaving keeps a VPN account active and copies client data out over several weeks. Which class of attack is this?",
+      "options": [
+        "Distribution — data leaves through a third party",
+        "Insider — legitimate access misused by a trusted user",
+        "Passive — nothing is modified during the theft",
+        "Close-in — the attacker is physically on site"
+      ],
+      "correct": 1,
+      "explanation": "Insider attacks are carried out with legitimate access, which is why nothing needs exploiting and the activity can look like normal work. That is also why it is hard to detect with technical controls alone."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · nmap -sn",
+      "points": 0.5,
+      "stem": "What does `nmap -sn 10.0.0.0/24` do?",
+      "options": [
+        "A SYN scan of the top 100 ports",
+        "A version scan of every live host",
+        "Host discovery across the range, with no port scan",
+        "A UDP scan of the whole range"
+      ],
+      "correct": 2,
+      "explanation": "`-sn` is the ping scan: it finds live hosts and stops. It sends ICMP echo, TCP SYN to 443, TCP ACK to 80 and an ICMP timestamp, and uses ARP on the local segment."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Defence",
+      "points": 0.5,
+      "stem": "What is the most direct defence against an attacker scanning your internet-facing estate for open services?",
+      "options": [
+        "Close unused services, configure the rest securely, and scan yourself before they do",
+        "Reduce the DNS TTL on public records",
+        "Block all inbound ICMP at the border",
+        "Buy a bigger firewall appliance"
+      ],
+      "correct": 0,
+      "explanation": "You defend the scanning phase by shrinking what is reachable: every closed service is one fewer door, and scanning yourself finds the forgotten ones first. Blocking ICMP hides hosts from ping but not from the TCP probes that follow."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · whois",
+      "points": 0.5,
+      "stem": "What does `whois example.com` return?",
+      "options": [
+        "The open ports on the web server",
+        "Every DNS record in the zone",
+        "The registration record: registrar, creation and expiry dates, status and name servers",
+        "The mailboxes that accept mail for the domain"
+      ],
+      "correct": 2,
+      "explanation": "WHOIS/RDAP is the registration record held by the registrar. The name servers are the useful part, because they name the DNS provider and point to where you look next."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 5 · dig",
+      "points": 0.5,
+      "stem": "What is `dig axfr @ns1.example.com example.com` attempting?",
+      "options": [
+        "A brute-force sweep of subdomain names",
+        "A reverse lookup of one address",
+        "A full zone transfer — every record in the zone, if the server answers anyone",
+        "An incremental update of the zone"
+      ],
+      "correct": 2,
+      "explanation": "AXFR asks the primary to copy the whole zone to a secondary. If it answers an unauthorised host, the internal namespace leaks without any exploit, which is why allow-transfer lists and TSIG exist."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Risk",
+      "points": 0.5,
+      "stem": "A scanner rates a finding 9.8, but it sits on an isolated lab host with no data and no route to production. Why might it not be the top fix?",
+      "options": [
+        "CVSS describes the flaw in the abstract; risk in context depends on the impact and likelihood for this business",
+        "The scanner must be wrong, because 9.8 means critical",
+        "Isolated hosts cannot contain vulnerabilities",
+        "A 9.8 score always outranks every other finding"
+      ],
+      "correct": 0,
+      "explanation": "Risk is likelihood multiplied by impact, and the CVSS base score knows nothing about where the host sits or what it holds. That is why a finding is prioritised in context, and why the tester reports business impact alongside the score."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · sed",
+      "points": 0.5,
+      "stem": "What does `sed 's/CAKE/and/g' poem > correct_poem` do?",
+      "options": [
+        "Renames the file poem to correct_poem",
+        "Deletes every line containing CAKE",
+        "Replaces only the first occurrence on each line, in place",
+        "Replaces every occurrence of CAKE with and on each line, writing to a new file"
+      ],
+      "correct": 3,
+      "explanation": "`s` is substitute and `g` means every match on the line, not just the first. Without `>` the result goes to the screen; `sed -i` is what edits the original file."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Assessment types",
+      "points": 0.5,
+      "stem": "Which piece of work proves an attacker could actually reach the customer database, and why can a scanner not do it?",
+      "options": [
+        "An audit, because it reviews the controls end to end",
+        "A penetration test, because it chains weaknesses and exploits them; a scanner only lists candidates",
+        "A configuration review, because it checks every setting",
+        "A vulnerability assessment, because it finds the most weaknesses"
+      ],
+      "correct": 1,
+      "explanation": "A scanner compares versions and configurations against known weaknesses and warns of high false-positive rates. Only a pentest exploits, and chaining small weaknesses is what turns a list of findings into a demonstrated path to the data."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · grep -r",
+      "points": 0.5,
+      "stem": "In `grep -r \"password\" /etc 2>/dev/null`, what do `-r` and `2>/dev/null` each do?",
+      "options": [
+        "`-r` reverses the match; `2>/dev/null` hides the results",
+        "`-r` reads the file backwards; `2>/dev/null` appends to a log",
+        "`-r` restricts to root-owned files; `2>/dev/null` suppresses the exit code",
+        "`-r` searches every file under the directory; `2>/dev/null` discards the permission-denied errors"
+      ],
+      "correct": 3,
+      "explanation": "`-r` recurses, so every readable file under /etc is searched. Standard error is file descriptor 2, and /dev/null throws it away, which keeps permission noise out of the results without hiding real matches on standard output."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 6 · nmap -sA",
+      "points": 0.5,
+      "stem": "What does an ACK scan tell you, and what can it never tell you?",
+      "options": [
+        "Which OS is running; never the service versions",
+        "Which ports a firewall filters and whether it is stateful; never which ports are open",
+        "Which ports are open; never which are filtered",
+        "Which services are vulnerable; never the patch level"
+      ],
+      "correct": 1,
+      "explanation": "An ACK for a connection that does not exist is unexpected, so a stateful firewall drops it and a stateless filter passes it. Open and closed ports both reset, so the scan maps the ruleset and never reports a port as open."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · Human intelligence",
+      "points": 0.5,
+      "stem": "A job advert asks for experience with a specific firewall vendor. What does that give an attacker?",
+      "options": [
+        "Proof that the firewall is unpatched",
+        "The firewall's administrator password",
+        "Which defences to expect, plus vocabulary that makes a pretext sound like an insider",
+        "A list of the organisation's customers"
+      ],
+      "correct": 2,
+      "explanation": "Job ads leak the stack, and the same words build a credible pretext. Passive findings like this are why social engineering and scanning both start from open sources rather than from packets."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 2 · Kill Chain",
+      "points": 0.5,
+      "stem": "Ransomware finishes encrypting the file shares. Which Kill Chain link is that?",
+      "options": [
+        "Installation",
+        "Exploitation",
+        "Command and Control",
+        "Actions on Objectives"
+      ],
+      "correct": 3,
+      "explanation": "Encrypting data is the attacker's goal being achieved, which is the last link. Installation is establishing persistence and C2 is the remote control channel, both of which must already have happened."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 1 · Scope",
+      "points": 0.5,
+      "stem": "A tester finds a second, unrelated weakness on an in-scope host and wants to exploit it. What decides whether they may?",
+      "options": [
+        "The client's IT team, who can approve it verbally",
+        "Nothing — anything on an in-scope host is fair game",
+        "The tester's own judgement, since they are authorised overall",
+        "The rules of engagement: consent covers only access of the kind agreed, so a new exploit path may need approval"
+      ],
+      "correct": 3,
+      "explanation": "Scope is about the kind of access as well as the address. Exploiting a new weakness is a different kind of access from the one agreed, so it goes back to the client's risk owner rather than being decided on the spot."
+    },
+    {
+      "type": "mcq",
+      "topic": "Wk 4 · dig vs nslookup",
+      "points": 0.5,
+      "stem": "Why choose `dig` over `nslookup` on a Linux tester's machine?",
+      "options": [
+        "`nslookup` cannot query MX records",
+        "`dig` lets you choose which server to query and shows the full answer, authority and additional sections",
+        "`dig` is the only tool that supports IPv6",
+        "`dig` works without a network connection"
+      ],
+      "correct": 1,
+      "explanation": "`dig @server name` is the syntax that matters: you can ask a specific name server and read the full response. nslookup is the fallback because it exists on every Windows machine, and `host` gives short readable answers."
+    },
+    {
+      "type": "written",
+      "topic": "Wk 2 · Methodology",
+      "points": 7,
+      "stem": "**Methodology (7 marks).** Your team lead asks you to explain the methodology to a new intern before the engagement starts.\n\n**(a)** Name the five phases of an attack, in order. [2]\n**(b)** Explain what happens in reconnaissance and in scanning, and what each produces. [2]\n**(c)** Give one common tool for reconnaissance, one for scanning, and one for gaining access, and state what each does. [3]",
+      "modelAnswer": "**(a)** 1 Reconnaissance, 2 Scanning, 3 Gaining Access, 4 Maintaining Access, 5 Covering Tracks. It is a loop rather than a line: each new foothold sends you back to discovery.\n\n**(b)** Reconnaissance gathers information before touching the target — passive first, with no contact, then active, which interacts with it. It produces entry points, people, domains and address ranges. Scanning probes the live hosts for open ports, services and versions; it produces the live-host list, open ports, service versions and an OS guess.\n\n**(c)** Reconnaissance: `whois`/RDAP, which returns the registrar, creation and expiry dates and the name servers, and therefore the DNS provider. Scanning: `nmap`, which finds live hosts, open ports and, with `-sV`, the service versions. Gaining access: Metasploit, which runs an exploit module against the version found and delivers a payload. `hydra` for an online password attack and `searchsploit` for finding exploit code are equally acceptable.\n\nA tester follows the same five phases as an attacker but behaves differently: minimum-data proof of concept, every account and tool recorded and removed, and never the client's logs.",
+      "keywords": [
+        "reconnaissance",
+        "scanning",
+        "gaining access",
+        "maintaining access",
+        "covering tracks",
+        "whois",
+        "nmap",
+        "metasploit"
+      ]
+    },
+    {
+      "type": "written",
+      "topic": "Wk 6 · Nmap options",
+      "points": 7,
+      "stem": "**Read the scan (7 marks).** A tester runs `nmap -Pn -sC -sV 10.10.10.5` and sees 22 ssh, 80 http, 139/445 SMB (Samba 3.X-4.X) and 3306 MySQL open.\n\n**(a)** What is Nmap, and what is it used for? [1]\n**(b)** Define `-Pn`. [1]\n**(c)** Define `-sC`. [1]\n**(d)** Define `-sV`. [1]\n**(e)** Name two services a pentester would target, with their port numbers. [2]\n**(f)** What would you run next against the SMB service, and why? [1]",
+      "modelAnswer": "**(a)** Nmap is a network and port scanner. It discovers live hosts, open ports and the services and versions behind them, and can add OS detection and scripted checks.\n\n**(b)** `-Pn` skips host discovery and treats the host as up, so a target that drops ICMP is still scanned. It is slower because dead addresses are probed too.\n\n**(c)** `-sC` runs the default NSE script set — safe, non-intrusive checks such as banners and service titles. It is not the vulnerability scan; `--script vuln` is.\n\n**(d)** `-sV` enables service and version detection, identifying the software behind each open port. An administrator may run a service on a non-standard port, so the number alone can lie, and the version is what a vulnerability scan compares against CVE and NVD.\n\n**(e)** 445 SMB: null sessions list users, groups, shares and password policy, and Samba 3.X-4.X is old enough to map to known CVEs. 3306 MySQL: default or empty root password, schema and hash dump then crack. 80 Apache 2.4.49 is also acceptable, as that version is affected by CVE-2021-41773.\n\n**(f)** `enum4linux-ng -A 10.10.10.5`, because enumeration turns 'this port is open' into 'these are the users and shares behind it', including the password policy that sets how many guesses a later attack gets.",
+      "keywords": [
+        "port scanner",
+        "-Pn",
+        "host discovery",
+        "-sC",
+        "scripts",
+        "-sV",
+        "version",
+        "445",
+        "3306",
+        "enum4linux"
+      ]
+    }
+  ]
+}
