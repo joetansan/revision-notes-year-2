@@ -59,9 +59,10 @@ Everything below comes from friends **recalling the paper from memory afterwards
 | **Pool is large** | Several people sat the paper and reported **materially different SAQs**. Whether that is "different sets per day" or one pool drawing different items is **unconfirmed** | 🟡 Medium — the *variety* is well attested, the *cause* is not |
 | **SAQ shape A — two phases** | *"Reconnaissance and scanning: objectives of both, what information is gathered, describe 2 tools in any of the two phases"* — also reported as *"explain these two phases; how do they help future phases like vulnerability analysis and exploitation; name 2 tools/techniques used in each phase"* | 🟢 **High** — two independent reports of the same shape |
 | **SAQ shape B — Linux one-liner** | *"Give me 1 Linux command line … mine is about `grep` and `tr` … ask you the reason for each part of the code … then the last part is a scenario about the Linux line"* | 🟢 **High** |
-| **SAQ shape C — Nmap command** | *`nmap -Pn -sC -sV 10.2.3.4`* then output shown → *"explain `-Pn`, `-sC` and `-sV`; name two services and respective port numbers a pentester would be attracted to; write code for enumeration"* | 🟢 High |
-| **SAQ shape D — methodology** | *"Methodology like the gaining access / recon type thing, and you just need to explain and give one common tool"* | 🟡 Medium |
-| **MCQ clusters seen** | **DNS server records**, **which tool to use for footprinting**, **war dialing**, **pentesting lifecycle**, **nmap commands** | 🟡 Medium |
+| **SAQ shape C — Nmap command** | *`nmap -Pn -sC -sV 10.2.3.4`* then output shown → *"**what Nmap was**, then explain `-Pn`, `-sC` and `-sV`; name two services and respective port numbers; write code for enumeration"* — the definition mark is real, so write one sentence before the flags | 🟢 **High** — reported twice, once with the exact wording |
+| **SAQ shape D — methodology** | *"Methodology like the gaining access / recon type thing, and you just need to explain and give one common tool"* | 🟢 **High** — now reported twice, and described as *"deadass"* easy |
+| **MCQ = command recognition** | *"MCQ – I got lot of linux cmds – like whois, nslookup shi"*. Combined with the earlier reports: **DNS record types**, **which tool for footprinting**, **war dialing**, **nmap options** | 🟢 **High** — two independent reports of tool/command items |
+| **Difficulty split** | *"The harder questions for me was highkey MCQ … SAQ deadass"* — the **MCQ was harder than the SAQs**, not the other way round | 🟡 Medium — one voice, but it fits the MCQ being 22 items of recall-across-everything |
 | **Weighting** | *"More concepts from THM rather than school notes were tested"*; *"easier, but concepts"* | 🟡 Medium |
 | **Answer style** | *"You just need explain and give one common tool"* — the SAQs were **explain + example**, not deep calculation | 🟡 Medium |
 
@@ -70,11 +71,12 @@ Everything below comes from friends **recalling the paper from memory afterwards
 1. **Two SAQ shapes dominate, and neither is an essay.** Shape A is a **comparison of two phases**; Shape B/C is a **line-by-line decomposition of one command**. Build **templates** (§10.5) rather than memorising prose.
 2. **Shape B is straight out of the Week 2 practical.** The lecturer put `grep`/`tr`/`sed`, pipes and redirection in the `csad_labs` container for a reason — §13 is a drill on exactly that.
 3. **"Name 2 tools per phase"** is the single most repeated sub-question. Learn **two named tools per phase, each with one line of what it gives you.**
-4. **MCQ is concept-and-tool knowledge, not an identifier quiz.** What students reported — DNS record types, which tool for footprinting, war dialing, lifecycle, nmap flags — are all **what something is for**, not *which section number* it lives in. Recognise the vocabulary (§12) so you spend your thinking time on the reasoning, and expect questions that ask you to **choose, diagnose or explain**.
-5. **The practice papers test decisions, not definitions.** Every MCQ asks you to pick a course of action or account for a consequence, and each distractor is wrong for a defensible reason. If you can justify your answer in one sentence, you have it.
-6. **Do not gamble on one paper.** If the pool is large, the only winning strategy is **full surface coverage + templates**, which is what this document is.
+4. **MCQ is concept *and command* recognition, not an identifier quiz.** The reported items — `whois`, `nslookup`, DNS record types, which tool for footprinting, war dialing, Nmap options — are all **what a tool or option does**. Recognise that vocabulary (§12) and the command gallery (§10.6) so you spend your thinking time on the reasoning, and expect questions that ask you to **choose, diagnose or explain**.
+5. **Do not spend the MCQ half on autopilot.** Students reported the **MCQ was harder than the SAQs** — 22 items drawn from five weeks of commands, records and concepts. Give it **20–22 minutes**, not 12. The SAQs are the soft landing, not the other way round.
+6. **Three practice papers test decisions, not definitions.** A and B are the two-phase and command-decomposition shapes; **C is built to the most recently reported paper** (command-heavy MCQ, methodology SAQ, Nmap-definition SAQ). Every distractor is wrong for a defensible reason. If you can justify your answer in one sentence, you have it.
+7. **Do not gamble on one paper.** If the pool is large, the only winning strategy is **full surface coverage + templates**, which is what this document is.
 
-👉 **Jump straight to §10.5 (observed SAQ shapes with skeletons)** and **§13 (command anatomy drill)** if you only have an hour left.
+👉 **Jump straight to §10.6 (command gallery) for the MCQ, §10.5 (observed SAQ shapes) for Section B, and §13 (command anatomy drill)** if you only have an hour left.
 
 ---
 
@@ -2576,22 +2578,25 @@ Four shapes have now been reported. Each is worth 7 marks, which means **7 separ
 
 ---
 
-### Shape C — "Explain this Nmap command and its output"
+### Shape C — "Explain this Nmap command and its output" (reported twice, exact wording available)
 
 **Reported wording:** command shown as `nmap -Pn -sC -sV 10.2.3.4`, output shown, then:
-1. *"Explain `-Pn`, `-sC` and `-sV`"*
-2. *"Name two processes and respective port number that a pentester would be attracted to"*
-3. *"Write code for enumeration"*
+1. *"**What Nmap was**"* ← a definition mark that people forget
+2. *"Explain `-Pn`, `-sC` and `-sV`"*
+3. *"Name two processes and respective port number that a pentester would be attracted to"*
+4. *"Write code for enumeration"*
 
-**Likely mark split:** three flags ×3 · two services+ports ×2 · enumeration command ×1–2
+**Likely mark split:** definition ×1 · three flags ×3 · two services+ports ×2 · next command ×1 = **7**
 
-**Flag answers:**
+**The definition sentence to have ready, verbatim:** *"Nmap is a network and port scanner: it discovers live hosts, open ports, and the services and versions behind them, and can add OS detection and scripted checks."* One sentence, then move on — it is worth one mark and costs you fifteen seconds.
 
-| Flag | Meaning | Why it matters |
-|---|---|---|
-| **`-Pn`** | **Skip host discovery** — treat every target as **up** | Many hosts and firewalls **drop ICMP**, so a normal ping scan reports them down. `-Pn` scans anyway. **Cost:** slower, noisier — you probe dead addresses |
-| **`-sC`** | Run the **default NSE script set** (same as `--script default`) | Adds **safe, non-intrusive** checks: banners, service titles, TLS info, SMB/HTTP basics. It is **"default", not "vuln"** — `--script vuln` is the intrusive one |
-| **`-sV`** | **Service/version detection** | Probes open ports to learn **the service and its version** — and an admin may run a service on an **alternative port**, so the port number alone lies. **This is the output the vulnerability scan compares against CVE/NVD** |
+**Then define each flag in the pattern "what it does + why you'd use it":**
+
+| Flag | Two-part answer |
+|---|---|
+| **`-Pn`** | Skips host discovery and treats the host as up, **because** many targets drop ICMP and would otherwise be reported down |
+| **`-sC`** | Runs the **default** NSE script set — safe, non-intrusive banner and title checks. **Not** the vulnerability scan (`--script vuln` is) |
+| **`-sV`** | Service and **version** detection, **because** a service can run on a non-standard port and the version is what a vulnerability scan compares against CVE/NVD |
 
 **Two services a pentester would be attracted to (pick any two, name port + why):**
 
@@ -2676,6 +2681,77 @@ nmap -Pn -sV -sC -p 22,80,445,3306 --script "default and not intrusive" 10.2.3.4
 3. **Name a tool AND what it gives.** "`crt.sh`" scores 1; "`crt.sh`, which lists subdomains from public certificate logs" scores the point reliably.
 4. **Never leave a sub-question blank.** A one-line answer is 1 mark; a blank is 0.
 5. **If asked to "write code", write a real command with a real path/wordlist** — `enum4linux-ng -A 10.2.3.4` beats "use enum4linux on the target".
+
+---
+
+## 10.6 ⭐⭐ COMMAND RECOGNITION — the MCQ's biggest block
+
+*"MCQ – I got lot of linux cmds – like whois, nslookup shi."* That matches the lecturer's **"concepts and even how to use the tools"**, and it is the one part of the MCQ you can make certain by recognition practice rather than luck.
+
+**The question has two shapes:**
+- **A command is given → what does it do / what does it return?** (the common one)
+- **An output or a goal is given → which command produced it / which would you use?**
+
+Either way the discriminator is **what the tool is for**. The flags are secondary, and a distractor usually swaps a nearby tool's purpose (`dig` for registration data, `nslookup` for choosing a server).
+
+### 10.6.1 Reconnaissance and DNS
+
+| Command | What it does | The swap that catches people |
+|---|---|---|
+| `whois example.com` | Registration record: **registrar, dates, status, name servers** | Not a DNS query. It does **not** list ports or mailboxes |
+| `dig example.com` | Queries DNS for one record type (**A** by default) | `dig` shows the record; `whois` shows the registration |
+| `dig example.com MX` | The **mail exchangers** | TXT/SPF also names the mail sender services |
+| `dig example.com TXT` | SPF, DMARC and **verification tokens** | This is how you name the cloud estate |
+| `dig axfr @ns1.example.com example.com` | Attempts a **full zone transfer** | `axfr` copies everything; `ixfr` is incremental |
+| `dig -x 192.0.2.10` | **Reverse lookup** → the PTR name behind an address | Becomes infeasible for IPv6 |
+| `nslookup example.com` | Simple query through the **default resolver** | Says "non-authoritative" because it answered from cache |
+| `host example.com` | **Short, readable** answer | Exists for brevity, not power |
+| `traceroute example.com` | Hops to the target, by **manipulating the TTL** | `* * *` means no reply, often where filtering starts |
+| `theHarvester -d example.com -b all` | Emails, hosts and subdomains from public sources | Many modules need an API key |
+| `crt.sh` (web) | **Subdomains from certificate logs**, no packet sent | Only names written into certificates |
+
+### 10.6.2 Linux text, files and permissions (the Week 2 lab, re-tested)
+
+| Command | What it does | The swap that catches people |
+|---|---|---|
+| `grep "ERROR" app.log` | Prints **matching lines**, case-sensitive | `-i` ignores case, `-v` **inverts**, `-n` adds line numbers |
+| `grep -c "ERROR" app.log` | Prints the **number of matching lines** | `-c` counts, `-n` numbers |
+| `grep -r "password" /etc 2>/dev/null` | **Recursive** search; stderr discarded | `-r` recurses; `2>` is **stderr**, not stdout |
+| `tr -d '[:punct:]' < quotes > nopunct` | **Deletes** the characters in the set | `tr` reads **stdin only**; `-d` deletes, no SET2 |
+| `tr a-z A-Z < alias > alias-upper` | **Translates** each character by position | Characters only, never words |
+| `sed 's/CAKE/and/g' poem > correct_poem` | Replaces **every** occurrence per line, to a new file | `g` = all matches; `-i` edits in place; **strings**, not characters |
+| `awk -F: '{print $1}' /etc/passwd` | Field extraction with a separator | `-F` sets the separator |
+| `sort -r file` / `uniq -c` | Reverse order / count duplicates | `uniq` needs sorted input |
+| `wc -l file` | **Lines** (`-w` words, `-c` bytes, `-m` chars) | Bare `wc` prints lines, words, characters |
+| `find / -name "*.conf" 2>/dev/null` | Files by name, whole filesystem | `-user`, `-perm`, `-mtime`; **all** tests must match |
+| `chmod 600 ~/ssh_key` | **rw for the owner only** | SSH refuses a private key others can read |
+| `chmod +x script.sh` | Adds **execute** | `u+s` is SUID, `o+w` is world-writable |
+| `ps aux \| grep looper` | Finds a process **and its PID** | `kill -9` is SIGKILL, `kill` alone is SIGTERM |
+| `crontab -l` / `-e` | List / edit scheduled jobs | `m h dom mon dow command` |
+| `screen -ls` / `-r name` | List / reattach sessions | Survives logout, unlike a `&` job |
+
+### 10.6.3 Nmap and the service tools
+
+| Command | What it does | The swap that catches people |
+|---|---|---|
+| `nmap -sn 10.0.0.0/24` | **Host discovery only**, no port scan | `-Pn` is the opposite: skip discovery |
+| `nmap -Pn -p- -sV h` | Skip discovery, **all** ports, versions | `-F` is top 100; `-sV` is versions |
+| `nmap -sS h` | **SYN / half-open**, needs raw packets | `-sT` connect needs no privileges but logs |
+| `nmap -sU -p 161 h` | UDP scan | Silence means **open or filtered** |
+| `nmap -sA h` | **ACK** — maps the firewall, never reports open | `unfiltered` ≠ open |
+| `nmap -sF` / `-sX` / `-sN` | Odd-flag scans → **open\|filtered** | Windows resets every port, so all look closed |
+| `nmap -sV` | **Service and version** detection | Not the vulnerability scan |
+| `nmap -sC` | **Default** NSE scripts | `--script vuln` is the intrusive one |
+| `nmap --reason` | Explains why each state was concluded | `-v` / `-vv` add detail, not reasoning |
+| `enum4linux-ng -A 10.0.0.5` | **SMB** users, groups, shares, **password policy** | Not a port scan; `-P` alone is the policy |
+| `smbclient -L //10.0.0.5 -N` | **Lists shares** anonymously | `-L` lists; adding `/share` connects |
+| `showmount -e 10.0.0.5` | **NFS exports** | NFS has no password; access is by UID |
+| `smtp-user-enum -M VRFY -U list -t h` | **Valid mail users** | Catch-all domains give false positives |
+| `searchsploit apache 2.4.49` | **Exploit code** for a version | It does not scan; it searches Exploit-DB |
+| `hydra -l user -P list ssh://h` | **Online** password attack | `-l` user, `-L` user list, `-P` password list |
+| `nikto -h http://h` | **Web server** issues | Not a host or port scanner |
+
+> **Drill it as pairs, not as a list.** Cover the middle column, read the command, say the purpose. Then cover the command and read the purpose. Ten minutes of that beats an hour of re-reading the cheat sheet, because the MCQ gives you one half and wants the other.
 
 ---
 
